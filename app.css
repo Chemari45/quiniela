@@ -58,3 +58,15 @@ details summary{color:var(--suave);cursor:pointer;margin-top:8px;font-size:.92em
 #copiar-enlace.ok{background:var(--verde);color:#fff;border-color:var(--verde)}
 
 .hint.info{margin:6px 0 0}
+
+.pleno-marca{font-size:1.18em;font-weight:800;background:#14161b;border:2px solid var(--oro);border-radius:12px;padding:12px;margin:12px 0;text-align:center}
+.pleno-marca strong{color:var(--oro);font-size:1.25em}
+.pleno-fila{margin-top:10px}
+.pleno-equipo{display:block;font-weight:800;margin-bottom:6px}
+.pleno-cajas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pleno-caja{padding:10px 4px}
+.pleno-caja b{font-size:1.35em}
+.signo.elegido{background:var(--oro);color:#17191f;border-color:var(--oro)}
+.signo.elegido .pct{color:#17191f;font-weight:800}
+.signo.elegido .barra{background:#0003}
+.signo.elegido .barra i{background:#17191f}

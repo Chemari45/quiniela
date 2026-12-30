@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v11';
+const VERSION='v12';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -35,7 +35,7 @@ function probabilidades(p){
     return {pr,ajuste,pleno:[0,0],marcador:null};}
   if(p.golesLocal&&p.golesVisitante){
     const gl=p.golesLocal,gv=p.golesVisitante;
-    return {pr:[0,0,0],pleno:[gl.indexOf(Math.max(...gl)),gv.indexOf(Math.max(...gv))],marcador:null};}
+    return {pr:[0,0,0],pleno:[gl.indexOf(Math.max(...gl)),gv.indexOf(Math.max(...gv))],golesLocal:gl,golesVisitante:gv,marcador:null};}
   const dif=((isFinite(p.eloLocal)?p.eloLocal:1500)+65)-(isFinite(p.eloVisitante)?p.eloVisitante:1500); // ventaja de casa
   const lh=Math.min(3.4,Math.max(.25,1.38*Math.exp(dif/650)));
   const la=Math.min(3.0,Math.max(.2,1.08*Math.exp(-dif/650)));
@@ -51,7 +51,7 @@ function probabilidades(p){
   for(let h=0;h<=8;h++)goles[Math.min(h,3)]+=poisson(lh,h);
   for(let a=0;a<=8;a++)golesV[Math.min(a,3)]+=poisson(la,a);
   const pleno=[goles.indexOf(Math.max(...goles)),golesV.indexOf(Math.max(...golesV))];
-  return {pr,lh,la,pleno,marcador:marcadores[0]};
+  return {pr,lh,la,pleno,golesLocal:goles.map(x=>Math.round(x*100)),golesVisitante:golesV.map(x=>Math.round(x*100)),marcador:marcadores[0]};
 }
 function generarBoleto(){
   const presupuesto=parseFloat(document.getElementById('presupuesto').value);
@@ -127,6 +127,17 @@ function renderCierre(){
     el.innerHTML=`⏰ <strong>Cierre semanal (orientativo):</strong> normalmente el <strong>viernes por la noche o el sábado a las 14:00</strong>, antes del primer partido del boleto. Cuando la app tenga los datos reales de la jornada, aquí verás el día y la hora exacta de esa semana.`;
   }
 }
+function plenoHTML(p){
+  const etiquetas=['0','1','2','M'];
+  const gl=(boleto.pleno.golesLocal||p.golesLocal||[25,25,25,25]);
+  const gv=(boleto.pleno.golesVisitante||p.golesVisitante||[25,25,25,25]);
+  const fila=(equipo,goles,elegido)=>`<div class="pleno-fila"><span class="pleno-equipo">${esc(equipo)}</span><div class="pleno-cajas">${etiquetas.map((e,g)=>`<div class="signo pleno-caja ${g===elegido?'elegido':''}"><b>${e}</b><span class="pct">${goles[g]} %</span></div>`).join('')}</div></div>`;
+  const marca=boleto.pleno.pleno.map(g=>g===3?'M':String(g));
+  return `<p class="pleno-marca">Marca: ${esc(p.local)} <strong>${marca[0]}</strong> · ${esc(p.visitante)} <strong>${marca[1]}</strong></p>`
+    +fila(p.local,gl,boleto.pleno.pleno[0])
+    +fila(p.visitante,gv,boleto.pleno.pleno[1])
+    +`<p class="hint">La casilla en amarillo es la que marcas en la web oficial. M significa 3 goles o más. Los porcentajes son la probabilidad de cada número de goles.</p>`;
+}
 function render(){
   generarBoleto();
   renderCierre();
@@ -138,7 +149,7 @@ function render(){
     const elegidos=i<14?boleto.seleccion[i]:[];
     return `<div class="partido">
       <div class="p-cab"><span class="num">${i+1}</span><span class="equipos">${esc(p.local)} - ${esc(p.visitante)}${i===14?' · Pleno al 15':''}</span>${p.fecha?`<span class="fecha">${esc(p.fecha)}</span>`:''}</div>
-      ${i===14&&p.golesLocal?`<p class="hint">Goles probables · ${esc(p.local)}: 0 ${p.golesLocal[0]} % · 1 ${p.golesLocal[1]} % · 2 ${p.golesLocal[2]} % · M ${p.golesLocal[3]} % &nbsp;|&nbsp; ${esc(p.visitante)}: 0 ${p.golesVisitante[0]} % · 1 ${p.golesVisitante[1]} % · 2 ${p.golesVisitante[2]} % · M ${p.golesVisitante[3]} %</p>`:`<div class="barras">${x.pr.map((q,s)=>`<div class="signo ${elegidos.includes(s)?'elegido':''}"><b>${SIG[s]}</b><span class="pct">${pct(q)}</span><div class="barra"><i style="width:${Math.round(q*100)}%"></i></div></div>`).join('')}</div>`}
+      ${i===14?plenoHTML(p):`<div class="barras">${x.pr.map((q,s)=>`<div class="signo ${elegidos.includes(s)?'elegido':''}"><b>${SIG[s]}</b><span class="pct">${pct(q)}</span><div class="barra"><i style="width:${Math.round(q*100)}%"></i></div></div>`).join('')}</div>`}
       ${p.infoLocal||p.infoVisitante?`<p class="hint info">${esc(p.local)}${p.infoLocal?` ${p.infoLocal.pos}.º de ${esc(p.infoLocal.division)} · ${p.infoLocal.pts} pts · últimos 5: ${esc(p.infoLocal.forma)}`:''} &nbsp;|&nbsp; ${esc(p.visitante)}${p.infoVisitante?` ${p.infoVisitante.pos}.º de ${esc(p.infoVisitante.division)} · ${p.infoVisitante.pts} pts · últimos 5: ${esc(p.infoVisitante.forma)}`:''}</p>`:''}
       <details><summary>Editar partido y fuerza</summary>
         <div class="editar">
