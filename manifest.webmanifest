@@ -1,0 +1,11 @@
+{
+ "background_color": "#17191f",
+ "display": "standalone",
+ "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}],
+ "lang": "es",
+ "name": "1 X 2",
+ "scope": "./",
+ "short_name": "1 X 2",
+ "start_url": "./",
+ "theme_color": "#17191f"
+}

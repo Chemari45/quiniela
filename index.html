@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 X 2</title>
+<meta name="theme-color" content="#111318">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header>
+  <div class="cab">
+    <h1>⚽ 1 X 2</h1>
+    <button id="update-btn" class="update ok">● v1</button>
+  </div>
+  <p class="sub">Boleto semanal con probabilidades. Presupuesto: 6 € · 8 columnas.</p>
+  <nav class="tabs">
+    <button data-view="boleto" class="on">Boleto</button>
+    <button data-view="gemini">Gemini</button>
+  </nav>
+</header>
+<main>
+<section id="view-boleto">
+  <div class="card cierre" id="cierre-aviso" role="status"></div>
+  <div class="card aviso">
+    <strong>Juega con cabeza:</strong> la casa se queda el 45 % de lo recaudado y solo el 55 % va a premios.
+    Esta app prepara el boleto, pero <strong>hay que introducirlo a mano en la web oficial</strong> para apostar.
+  </div>
+  <div class="card">
+    <h2 id="jornada-titulo">Jornada</h2>
+    <p class="hint" id="fuente-datos"></p>
+    <label>Presupuesto semanal
+      <select id="presupuesto">
+        <option value="1.5">1,50 € · 2 columnas</option>
+        <option value="3">3 € · 4 columnas</option>
+        <option value="6" selected>6 € · 8 columnas</option>
+        <option value="12">12 € · 16 columnas</option>
+        <option value="24">24 € · 32 columnas</option>
+      </select>
+    </label>
+    <div id="partidos"></div>
+    <p class="hint">Puedes tocar cualquier equipo para cambiar su nombre y su fuerza (Elo). Los cambios se guardan en este móvil.</p>
+    <button id="restablecer" class="secundario">Restablecer datos de la jornada</button>
+  </div>
+  <div class="card" id="resultado"></div>
+  <div class="acciones">
+    <button id="copiar" class="copiar">📋 Copiar boleto</button>
+    <a class="oficial" href="https://www.loteriasyapuestas.es/es/la-quiniela" target="_blank" rel="noopener">Apostar en la web oficial</a>
+  </div>
+  <p class="hint centro">Copia el boleto, abre la web oficial y rellénalo partido a partido.</p>
+</section>
+<section id="view-gemini" class="hidden">
+  <div class="card">
+    <h2>Gemini (opcional)</h2>
+    <p class="hint">Solo explica en lenguaje llano por qué se elige cada signo. Las probabilidades las calcula el modelo matemático de la app, no la IA. Al pedir la explicación se envían a Google los partidos, las probabilidades y el boleto, con tu clave. La clave queda guardada solo en este dispositivo.</p>
+    <label>Tu clave de Gemini
+      <input id="gemini-key" type="password" autocomplete="off" placeholder="Pégala aquí, solo queda en tu móvil">
+    </label>
+    <button id="gemini-guardar" class="secundario">Guardar clave</button>
+    <button id="gemini-explicar" class="primary big">Explicar el boleto con Gemini</button>
+    <div id="gemini-salida" class="salida"></div>
+  </div>
+</section>
+</main>
+<script src="app.js?v=1"></script>
+</body>
+</html>

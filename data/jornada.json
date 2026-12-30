@@ -1,0 +1,128 @@
+{
+ "ejemplo": true,
+ "jornada": "Jornada de ejemplo",
+ "fuente": "Datos de ejemplo: todavía no hay clave de API-Football. Edita los partidos a mano o espera a la actualización automática.",
+ "actualizado": null,
+ "partidos": [
+  {
+   "local": "Real Madrid",
+   "visitante": "Getafe",
+   "eloLocal": 1960,
+   "eloVisitante": 1680,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Barcelona",
+   "visitante": "Espanyol",
+   "eloLocal": 1940,
+   "eloVisitante": 1660,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Atlético Madrid",
+   "visitante": "Sevilla",
+   "eloLocal": 1880,
+   "eloVisitante": 1740,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Athletic Club",
+   "visitante": "Real Sociedad",
+   "eloLocal": 1820,
+   "eloVisitante": 1790,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Villarreal",
+   "visitante": "Betis",
+   "eloLocal": 1800,
+   "eloVisitante": 1785,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Valencia",
+   "visitante": "Girona",
+   "eloLocal": 1730,
+   "eloVisitante": 1760,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Celta",
+   "visitante": "Osasuna",
+   "eloLocal": 1720,
+   "eloVisitante": 1710,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Mallorca",
+   "visitante": "Rayo Vallecano",
+   "eloLocal": 1700,
+   "eloVisitante": 1705,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Alavés",
+   "visitante": "Elche",
+   "eloLocal": 1680,
+   "eloVisitante": 1650,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Levante",
+   "visitante": "Oviedo",
+   "eloLocal": 1660,
+   "eloVisitante": 1640,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Deportivo",
+   "visitante": "Racing Santander",
+   "eloLocal": 1620,
+   "eloVisitante": 1630,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Málaga",
+   "visitante": "Sporting Gijón",
+   "eloLocal": 1600,
+   "eloVisitante": 1610,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Almería",
+   "visitante": "Granada",
+   "eloLocal": 1615,
+   "eloVisitante": 1590,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Cádiz",
+   "visitante": "Zaragoza",
+   "eloLocal": 1580,
+   "eloVisitante": 1570,
+   "fecha": null,
+   "pleno": false
+  },
+  {
+   "local": "Valladolid",
+   "visitante": "Leganés",
+   "eloLocal": 1595,
+   "eloVisitante": 1585,
+   "fecha": null,
+   "pleno": true
+  }
+ ]
+}
