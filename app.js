@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v1';
+const VERSION='v2';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -21,6 +21,11 @@ let datos=null, boleto=null;
 
 function poisson(lambda,k){let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-lambda)*Math.pow(lambda,k)/f;}
 function probabilidades(p){
+  if(p.prob){const t=p.prob.reduce((a,b)=>a+b,0);const pr=p.prob.map(x=>x/t);
+    return {pr,pleno:[0,0],marcador:null};}
+  if(p.golesLocal&&p.golesVisitante){
+    const gl=p.golesLocal,gv=p.golesVisitante;
+    return {pr:[0,0,0],pleno:[gl.indexOf(Math.max(...gl)),gv.indexOf(Math.max(...gv))],marcador:null};}
   const dif=(p.eloLocal+65)-p.eloVisitante; // ventaja de casa
   const lh=Math.min(3.4,Math.max(.25,1.38*Math.exp(dif/650)));
   const la=Math.min(3.0,Math.max(.2,1.08*Math.exp(-dif/650)));
@@ -120,7 +125,7 @@ function render(){
     const elegidos=i<14?boleto.seleccion[i]:[];
     return `<div class="partido">
       <div class="p-cab"><span class="num">${i+1}</span><span class="equipos">${esc(p.local)} - ${esc(p.visitante)}${i===14?' · Pleno al 15':''}</span>${p.fecha?`<span class="fecha">${esc(p.fecha)}</span>`:''}</div>
-      <div class="barras">${x.pr.map((q,s)=>`<div class="signo ${elegidos.includes(s)?'elegido':''}"><b>${SIG[s]}</b><span class="pct">${pct(q)}</span><div class="barra"><i style="width:${Math.round(q*100)}%"></i></div></div>`).join('')}</div>
+      ${i===14&&p.golesLocal?`<p class="hint">Goles probables · ${esc(p.local)}: 0 ${p.golesLocal[0]} % · 1 ${p.golesLocal[1]} % · 2 ${p.golesLocal[2]} % · M ${p.golesLocal[3]} % &nbsp;|&nbsp; ${esc(p.visitante)}: 0 ${p.golesVisitante[0]} % · 1 ${p.golesVisitante[1]} % · 2 ${p.golesVisitante[2]} % · M ${p.golesVisitante[3]} %</p>`:`<div class="barras">${x.pr.map((q,s)=>`<div class="signo ${elegidos.includes(s)?'elegido':''}"><b>${SIG[s]}</b><span class="pct">${pct(q)}</span><div class="barra"><i style="width:${Math.round(q*100)}%"></i></div></div>`).join('')}</div>`}
       <details><summary>Editar partido y fuerza</summary>
         <div class="editar">
           <label>Local<input data-i="${i}" data-campo="local" value="${esc(p.local)}"></label>
@@ -145,18 +150,20 @@ function render(){
     <table class="tabla"><tr><th>Mejor columna</th><th>Probabilidad estimada</th></tr>
     ${sim.map((q,k)=>`<tr><td>${10+k} aciertos o más</td><td>${pct(q)}</td></tr>`).join('')}
     <tr><td>Pleno al 15 recomendado</td><td>${pl}</td></tr></table>
-    <p class="hint">Estimación del modelo Elo/Poisson, no una promesa. Recuerda: solo el 55 % de lo recaudado va a premios.</p>`;
+    <p class="hint">Estimación según las probabilidades de las casas, no una promesa. Recuerda: solo el 55 % de lo recaudado va a premios.</p>`;
 }
 async function cargar(){
-  const guardado=localStorage.getItem('quiniela-datos');
-  if(guardado){try{datos=JSON.parse(guardado);}catch(e){datos=null;}}
-  if(!datos||!datos.partidos||datos.partidos.length!==15){
-    try{
-      const r=await fetch('data/jornada.json',{cache:'no-store'});
-      if(!r.ok)throw new Error(r.status);
-      datos=await r.json();
-    }catch(e){datos=JSON.parse(JSON.stringify(EJEMPLO));}
-  }
+  let publicado=null;
+  try{
+    const r=await fetch('data/jornada.json',{cache:'no-store'});
+    if(r.ok)publicado=await r.json();
+  }catch(e){}
+  let guardado=null;
+  try{guardado=JSON.parse(localStorage.getItem('quiniela-datos'));}catch(e){}
+  if(publicado&&guardado&&guardado.id===publicado.id&&guardado.partidos&&guardado.partidos.length===15)datos=guardado;
+  else if(publicado)datos=publicado;
+  else if(guardado&&guardado.partidos&&guardado.partidos.length===15&&!guardado.ejemplo)datos=guardado;
+  else datos=JSON.parse(JSON.stringify(EJEMPLO));
   render();
 }
 document.getElementById('presupuesto').addEventListener('change',render);

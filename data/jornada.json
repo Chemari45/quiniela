@@ -1,128 +1,197 @@
 {
- "ejemplo": true,
- "jornada": "Jornada de ejemplo",
- "fuente": "Datos de ejemplo: todavía no hay clave de API-Football. Edita los partidos a mano o espera a la actualización automática.",
- "actualizado": null,
+ "id": "jornada-33-2026-27",
+ "ejemplo": false,
+ "jornada": "Jornada 33 · 2–4 enero 2027",
+ "fuente": "Boleto oficial de La Quiniela en venta. Probabilidades 1/X/2 de casas de apuestas, 29/12/2026.",
+ "actualizado": "2026-12-30T02:15:00+01:00",
+ "cierre": "2027-01-02T14:00:00+01:00",
  "partidos": [
   {
-   "local": "Real Madrid",
-   "visitante": "Getafe",
-   "eloLocal": 1960,
-   "eloVisitante": 1680,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Barcelona",
-   "visitante": "Espanyol",
-   "eloLocal": 1940,
-   "eloVisitante": 1660,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Atlético Madrid",
-   "visitante": "Sevilla",
-   "eloLocal": 1880,
-   "eloVisitante": 1740,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Athletic Club",
-   "visitante": "Real Sociedad",
-   "eloLocal": 1820,
-   "eloVisitante": 1790,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Villarreal",
-   "visitante": "Betis",
-   "eloLocal": 1800,
-   "eloVisitante": 1785,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Valencia",
-   "visitante": "Girona",
-   "eloLocal": 1730,
-   "eloVisitante": 1760,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Celta",
-   "visitante": "Osasuna",
-   "eloLocal": 1720,
-   "eloVisitante": 1710,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Mallorca",
-   "visitante": "Rayo Vallecano",
-   "eloLocal": 1700,
-   "eloVisitante": 1705,
-   "fecha": null,
-   "pleno": false
-  },
-  {
-   "local": "Alavés",
-   "visitante": "Elche",
-   "eloLocal": 1680,
-   "eloVisitante": 1650,
-   "fecha": null,
+   "local": "Rayo Vallecano",
+   "visitante": "Atlético de Madrid",
+   "fecha": "sáb 2 · 14:00",
+   "fechaISO": "2027-01-02T14:00:00+01:00",
+   "prob": [
+    21,
+    24,
+    55
+   ],
    "pleno": false
   },
   {
    "local": "Levante",
-   "visitante": "Oviedo",
-   "eloLocal": 1660,
-   "eloVisitante": 1640,
-   "fecha": null,
+   "visitante": "Valencia",
+   "fecha": "sáb 2 · 16:15",
+   "fechaISO": "2027-01-02T16:15:00+01:00",
+   "prob": [
+    38,
+    28,
+    34
+   ],
    "pleno": false
   },
   {
-   "local": "Deportivo",
-   "visitante": "Racing Santander",
-   "eloLocal": 1620,
-   "eloVisitante": 1630,
-   "fecha": null,
+   "local": "Real Sociedad",
+   "visitante": "Osasuna",
+   "fecha": "sáb 2 · 18:30",
+   "fechaISO": "2027-01-02T18:30:00+01:00",
+   "prob": [
+    58,
+    23,
+    19
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Villarreal",
+   "visitante": "Sevilla",
+   "fecha": "dom 3 · 14:00",
+   "fechaISO": "2027-01-03T14:00:00+01:00",
+   "prob": [
+    50,
+    25,
+    25
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Real Madrid",
+   "visitante": "Getafe",
+   "fecha": "dom 3 · 16:15",
+   "fechaISO": "2027-01-03T16:15:00+01:00",
+   "prob": [
+    87,
+    9,
+    4
+   ],
    "pleno": false
   },
   {
    "local": "Málaga",
-   "visitante": "Sporting Gijón",
-   "eloLocal": 1600,
-   "eloVisitante": 1610,
-   "fecha": null,
+   "visitante": "Elche",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    37,
+    27,
+    36
+   ],
    "pleno": false
   },
   {
-   "local": "Almería",
-   "visitante": "Granada",
-   "eloLocal": 1615,
-   "eloVisitante": 1590,
-   "fecha": null,
+   "local": "Racing Santander",
+   "visitante": "Athletic Club",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    23,
+    23,
+    54
+   ],
    "pleno": false
   },
   {
-   "local": "Cádiz",
-   "visitante": "Zaragoza",
-   "eloLocal": 1580,
-   "eloVisitante": 1570,
-   "fecha": null,
+   "local": "Celta",
+   "visitante": "Deportivo",
+   "fecha": "dom 3 · 21:00",
+   "fechaISO": "2027-01-03T21:00:00+01:00",
+   "prob": [
+    50,
+    27,
+    23
+   ],
    "pleno": false
   },
   {
-   "local": "Valladolid",
-   "visitante": "Leganés",
-   "eloLocal": 1595,
-   "eloVisitante": 1585,
-   "fecha": null,
-   "pleno": true
+   "local": "Betis",
+   "visitante": "Alavés",
+   "fecha": "lun 4 · 21:00",
+   "fechaISO": "2027-01-04T21:00:00+01:00",
+   "prob": [
+    57,
+    23,
+    20
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Girona",
+   "visitante": "Sabadell",
+   "fecha": "sáb 2 · 16:15",
+   "fechaISO": "2027-01-02T16:15:00+01:00",
+   "prob": [
+    50,
+    27,
+    23
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Real Valladolid",
+   "visitante": "Burgos",
+   "fecha": "sáb 2 · 18:30",
+   "fechaISO": "2027-01-02T18:30:00+01:00",
+   "prob": [
+    49,
+    27,
+    24
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Granada",
+   "visitante": "Almería",
+   "fecha": "sáb 2 · 21:00",
+   "fechaISO": "2027-01-02T21:00:00+01:00",
+   "prob": [
+    37,
+    28,
+    35
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Las Palmas",
+   "visitante": "Tenerife",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    44,
+    29,
+    27
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Real Oviedo",
+   "visitante": "Castellón",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    25,
+    27,
+    48
+   ],
+   "pleno": false
+  },
+  {
+   "local": "Espanyol",
+   "visitante": "Barcelona",
+   "fecha": "sáb 2 · 21:00",
+   "fechaISO": "2027-01-02T21:00:00+01:00",
+   "pleno": true,
+   "golesLocal": [
+    51,
+    34,
+    12,
+    3
+   ],
+   "golesVisitante": [
+    8,
+    20,
+    26,
+    46
+   ]
   }
  ]
 }
