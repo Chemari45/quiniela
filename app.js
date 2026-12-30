@@ -231,13 +231,30 @@ if(btnUpd)btnUpd.addEventListener('click',async()=>{
   }catch(e){}
   location.reload();
 });
+const URL_OFICIAL='https://www.loteriasyapuestas.es/es/la-quiniela';
 const btnOficial=document.getElementById('oficial');
-if(btnOficial)btnOficial.addEventListener('click',ev=>{
-  // En Android, abrir fuera de la app en Chrome: la web oficial se queda en blanco en la ventana interna.
-  if(/Android/i.test(navigator.userAgent)){
-    ev.preventDefault();
-    const url='https://www.loteriasyapuestas.es/es/la-quiniela';
-    location.href='intent://www.loteriasyapuestas.es/es/la-quiniela#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+if(btnOficial&&/Android/i.test(navigator.userAgent)){
+  // Salir de la PWA a Chrome con un intent VIEW/BROWSABLE completo.
+  // Se pone como href del propio enlace (gesto directo del usuario), no con location.href:
+  // dentro de la ventana interna de la app la web oficial se queda en blanco.
+  btnOficial.href='intent://www.loteriasyapuestas.es/es/la-quiniela#Intent;'
+    +'action=android.intent.action.VIEW;'
+    +'category=android.intent.category.BROWSABLE;'
+    +'scheme=https;package=com.android.chrome;'
+    +'S.browser_fallback_url='+encodeURIComponent(URL_OFICIAL)+';end';
+  btnOficial.removeAttribute('target');
+}
+const btnCopiarEnlace=document.getElementById('copiar-enlace');
+if(btnCopiarEnlace)btnCopiarEnlace.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(URL_OFICIAL);
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=URL_OFICIAL;document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');ta.remove();
   }
+  btnCopiarEnlace.textContent='✓ Enlace copiado: pégalo en Chrome';
+  btnCopiarEnlace.classList.add('ok');
+  setTimeout(()=>{btnCopiarEnlace.textContent='🔗 Copiar enlace oficial';btnCopiarEnlace.classList.remove('ok');},3000);
 });
 cargar();
