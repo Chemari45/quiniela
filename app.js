@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v3';
+const VERSION='v4';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -21,12 +21,12 @@ let datos=null, boleto=null;
 
 function poisson(lambda,k){let f=1;for(let i=2;i<=k;i++)f*=i;return Math.exp(-lambda)*Math.pow(lambda,k)/f;}
 function probabilidades(p){
-  if(p.prob){const t=p.prob.reduce((a,b)=>a+b,0);const pr=p.prob.map(x=>x/t);
+  if(Array.isArray(p.prob)&&p.prob.length===3&&p.prob.every(x=>isFinite(x)&&x>0)){const t=p.prob.reduce((a,b)=>a+b,0);const pr=p.prob.map(x=>x/t);
     return {pr,pleno:[0,0],marcador:null};}
   if(p.golesLocal&&p.golesVisitante){
     const gl=p.golesLocal,gv=p.golesVisitante;
     return {pr:[0,0,0],pleno:[gl.indexOf(Math.max(...gl)),gv.indexOf(Math.max(...gv))],marcador:null};}
-  const dif=(p.eloLocal+65)-p.eloVisitante; // ventaja de casa
+  const dif=((isFinite(p.eloLocal)?p.eloLocal:1500)+65)-(isFinite(p.eloVisitante)?p.eloVisitante:1500); // ventaja de casa
   const lh=Math.min(3.4,Math.max(.25,1.38*Math.exp(dif/650)));
   const la=Math.min(3.0,Math.max(.2,1.08*Math.exp(-dif/650)));
   let pr=[0,0,0];const marcadores=[];
@@ -214,5 +214,21 @@ document.getElementById('gemini-explicar').addEventListener('click',async()=>{
     salida.textContent=j.candidates[0].content.parts.map(p=>p.text).join('');
   }catch(e){salida.textContent='Gemini no ha respondido: '+e.message;}
 });
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator){
+  let recargando=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(recargando)return;recargando=true;location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
+}
+const btnUpd=document.getElementById('update-btn');
+if(btnUpd)btnUpd.addEventListener('click',async()=>{
+  btnUpd.textContent='● actualizando…';
+  try{
+    const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));
+    const regs=await navigator.serviceWorker.getRegistrations();
+    await Promise.all(regs.map(r=>r.unregister()));
+  }catch(e){}
+  location.reload();
+});
 cargar();
