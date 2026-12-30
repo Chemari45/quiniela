@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v6';
+const VERSION='v7';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -230,5 +230,14 @@ if(btnUpd)btnUpd.addEventListener('click',async()=>{
     await Promise.all(regs.map(r=>r.unregister()));
   }catch(e){}
   location.reload();
+});
+const btnOficial=document.getElementById('oficial');
+if(btnOficial)btnOficial.addEventListener('click',ev=>{
+  // En Android, abrir fuera de la app en Chrome: la web oficial se queda en blanco en la ventana interna.
+  if(/Android/i.test(navigator.userAgent)){
+    ev.preventDefault();
+    const url='https://www.loteriasyapuestas.es/es/la-quiniela';
+    location.href='intent://www.loteriasyapuestas.es/es/la-quiniela#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+  }
 });
 cargar();
