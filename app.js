@@ -231,13 +231,13 @@ if(btnUpd)btnUpd.addEventListener('click',async()=>{
   }catch(e){}
   location.reload();
 });
-const URL_OFICIAL='https://www.loteriasyapuestas.es/es/la-quiniela';
+const URL_OFICIAL='https://juegos.loteriasyapuestas.es/jugar/la-quiniela/apuesta?access=mobilegridcms';
 const btnOficial=document.getElementById('oficial');
 if(btnOficial&&/Android/i.test(navigator.userAgent)){
   // Salir de la PWA a Chrome con un intent VIEW/BROWSABLE completo.
   // Se pone como href del propio enlace (gesto directo del usuario), no con location.href:
   // dentro de la ventana interna de la app la web oficial se queda en blanco.
-  btnOficial.href='intent://www.loteriasyapuestas.es/es/la-quiniela#Intent;'
+  btnOficial.href='intent://juegos.loteriasyapuestas.es/jugar/la-quiniela/apuesta?access=mobilegridcms#Intent;'
     +'action=android.intent.action.VIEW;'
     +'category=android.intent.category.BROWSABLE;'
     +'scheme=https;package=com.android.chrome;'
