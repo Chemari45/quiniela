@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v12';
+const VERSION='v13';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -185,7 +185,14 @@ async function cargar(){
   }catch(e){}
   let guardado=null;
   try{guardado=JSON.parse(localStorage.getItem('quiniela-datos'));}catch(e){}
-  if(publicado&&guardado&&guardado.id===publicado.id&&guardado.partidos&&guardado.partidos.length===15)datos=guardado;
+  if(publicado&&guardado&&guardado.id===publicado.id&&guardado.partidos&&guardado.partidos.length===15){
+    datos=publicado;
+    datos.partidos=publicado.partidos.map((p,i)=>Object.assign({},p,guardado.partidos[i],
+      {golesLocal:p.golesLocal||guardado.partidos[i].golesLocal,
+       golesVisitante:p.golesVisitante||guardado.partidos[i].golesVisitante,
+       infoLocal:p.infoLocal||guardado.partidos[i].infoLocal,
+       infoVisitante:p.infoVisitante||guardado.partidos[i].infoVisitante}));
+  }
   else if(publicado)datos=publicado;
   else if(guardado&&guardado.partidos&&guardado.partidos.length===15&&!guardado.ejemplo)datos=guardado;
   else datos=JSON.parse(JSON.stringify(EJEMPLO));
