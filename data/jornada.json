@@ -2,8 +2,8 @@
  "id": "jornada-33-2026-27",
  "ejemplo": false,
  "jornada": "Jornada 33 · 2–4 enero 2027",
- "fuente": "Boleto oficial de La Quiniela en venta. Probabilidades 1/X/2 de casas de apuestas, 29/12/2026.",
- "actualizado": "2026-12-30T02:15:00+01:00",
+ "fuente": "Boleto oficial de La Quiniela en venta. Probabilidades 1/X/2 de casas de apuestas.",
+ "actualizado": "2026-12-30T01:36:53.945Z",
  "cierre": "2027-01-02T14:00:00+01:00",
  "partidos": [
   {
@@ -79,7 +79,7 @@
    "pleno": false
   },
   {
-   "local": "Racing Santander",
+   "local": "Racing de Santander",
    "visitante": "Athletic Club",
    "fecha": "dom 3 · 18:30",
    "fechaISO": "2027-01-03T18:30:00+01:00",
@@ -103,7 +103,7 @@
    "pleno": false
   },
   {
-   "local": "Betis",
+   "local": "Real Betis",
    "visitante": "Alavés",
    "fecha": "lun 4 · 21:00",
    "fechaISO": "2027-01-04T21:00:00+01:00",

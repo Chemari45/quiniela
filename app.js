@@ -1,10 +1,10 @@
 'use strict';
-const VERSION='v2';
+const VERSION='v3';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
   jornada:'Jornada de ejemplo',
-  fuente:'Datos de ejemplo: todavía no hay clave de API-Football. Edita los partidos a mano o espera a la actualización automática.',
+  fuente:'Datos de ejemplo: no se ha podido cargar la jornada publicada. Edita los partidos a mano o espera a la actualización automática.',
   actualizado:null,
   partidos:[
     ['Real Madrid','Getafe',1960,1680],['Barcelona','Espanyol',1940,1660],
