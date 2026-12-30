@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v5';
+const VERSION='v6';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
