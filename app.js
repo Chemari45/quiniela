@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v10';
+const VERSION='v11';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -65,21 +65,11 @@ function generarBoleto(){
   }).sort((a,b)=>b.segundo-a.segundo);
   const dobles=new Set(orden.slice(0,nDobles).map(x=>x.i));
   const seleccion=probs.map((x,i)=>{
-    const lae=datos.partidos[i].lae;
+    // Solo probabilidades de las casas (con el ajuste menor de forma/clasificación):
+    // fijo el signo más probable y, en los dobles, los dos más probables.
     const idx=[0,1,2].sort((a,b)=>x.pr[b]-x.pr[a]);
-    // Entre signos parecidos (a menos de 6 puntos), se cubre el menos jugado en LAE:
-    // si sale, hay menos acertantes y paga más.
-    const menosJugado=(cands,ref)=>{
-      if(!lae)return ref;
-      const parecidos=cands.filter(s=>x.pr[ref]-x.pr[s]<=0.06);
-      const elegido=parecidos.reduce((mejor,s)=>lae[s]<lae[mejor]?s:mejor,ref);
-      return lae[ref]-lae[elegido]>=10?elegido:ref;
-    };
-    const primero=menosJugado(idx,idx[0]);
-    if(!dobles.has(i))return [primero];
-    const resto=idx.filter(s=>s!==primero);
-    const segundo=menosJugado(resto,resto[0]);
-    return [primero,segundo].sort();
+    if(!dobles.has(i))return [idx[0]];
+    return [idx[0],idx[1]].sort();
   });
   // Columnas resultantes
   let cols=[[]];
@@ -148,7 +138,7 @@ function render(){
     const elegidos=i<14?boleto.seleccion[i]:[];
     return `<div class="partido">
       <div class="p-cab"><span class="num">${i+1}</span><span class="equipos">${esc(p.local)} - ${esc(p.visitante)}${i===14?' · Pleno al 15':''}</span>${p.fecha?`<span class="fecha">${esc(p.fecha)}</span>`:''}</div>
-      ${i===14&&p.golesLocal?`<p class="hint">Goles probables · ${esc(p.local)}: 0 ${p.golesLocal[0]} % · 1 ${p.golesLocal[1]} % · 2 ${p.golesLocal[2]} % · M ${p.golesLocal[3]} % &nbsp;|&nbsp; ${esc(p.visitante)}: 0 ${p.golesVisitante[0]} % · 1 ${p.golesVisitante[1]} % · 2 ${p.golesVisitante[2]} % · M ${p.golesVisitante[3]} %</p>${p.golesLaeLocal?`<p class="hint lae">Jugado por la gente (LAE) · ${esc(p.local)}: 0 ${p.golesLaeLocal[0]} % · 1 ${p.golesLaeLocal[1]} % · 2 ${p.golesLaeLocal[2]} % · M ${p.golesLaeLocal[3]} % &nbsp;|&nbsp; ${esc(p.visitante)}: 0 ${p.golesLaeVisitante[0]} % · 1 ${p.golesLaeVisitante[1]} % · 2 ${p.golesLaeVisitante[2]} % · M ${p.golesLaeVisitante[3]} %</p>`:''}`:`<div class="barras">${x.pr.map((q,s)=>`<div class="signo ${elegidos.includes(s)?'elegido':''}"><b>${SIG[s]}</b><span class="pct">${pct(q)}</span><div class="barra"><i style="width:${Math.round(q*100)}%"></i></div>${p.lae?`<span class="pct lae">gente ${p.lae[s]} %</span>`:''}</div>`).join('')}</div>`}
+      ${i===14&&p.golesLocal?`<p class="hint">Goles probables · ${esc(p.local)}: 0 ${p.golesLocal[0]} % · 1 ${p.golesLocal[1]} % · 2 ${p.golesLocal[2]} % · M ${p.golesLocal[3]} % &nbsp;|&nbsp; ${esc(p.visitante)}: 0 ${p.golesVisitante[0]} % · 1 ${p.golesVisitante[1]} % · 2 ${p.golesVisitante[2]} % · M ${p.golesVisitante[3]} %</p>`:`<div class="barras">${x.pr.map((q,s)=>`<div class="signo ${elegidos.includes(s)?'elegido':''}"><b>${SIG[s]}</b><span class="pct">${pct(q)}</span><div class="barra"><i style="width:${Math.round(q*100)}%"></i></div></div>`).join('')}</div>`}
       ${p.infoLocal||p.infoVisitante?`<p class="hint info">${esc(p.local)}${p.infoLocal?` ${p.infoLocal.pos}.º de ${esc(p.infoLocal.division)} · ${p.infoLocal.pts} pts · últimos 5: ${esc(p.infoLocal.forma)}`:''} &nbsp;|&nbsp; ${esc(p.visitante)}${p.infoVisitante?` ${p.infoVisitante.pos}.º de ${esc(p.infoVisitante.division)} · ${p.infoVisitante.pts} pts · últimos 5: ${esc(p.infoVisitante.forma)}`:''}</p>`:''}
       <details><summary>Editar partido y fuerza</summary>
         <div class="editar">
@@ -174,7 +164,7 @@ function render(){
     <table class="tabla"><tr><th>Mejor columna</th><th>Probabilidad estimada</th></tr>
     ${sim.map((q,k)=>`<tr><td>${10+k} aciertos o más</td><td>${pct(q)}</td></tr>`).join('')}
     <tr><td>Pleno al 15 recomendado</td><td>${pl}</td></tr></table>
-    <p class="hint">Cómo se elige: probabilidades de las casas con un ajuste menor por forma reciente y clasificación. Debajo de cada signo, «gente» es el porcentaje que está jugando la gente en Loterías (LAE): entre dos signos parecidos se cubre el menos jugado, porque si sale hay menos acertantes y paga más. Estimación, no una promesa. Recuerda: solo el 55 % de lo recaudado va a premios.</p>`;
+    <p class="hint">Cómo se elige: probabilidades de las casas con un ajuste menor por forma reciente y clasificación. Estimación, no una promesa. Recuerda: solo el 55 % de lo recaudado va a premios.</p>`;
 }
 async function cargar(){
   let publicado=null;
@@ -227,14 +217,12 @@ document.getElementById('gemini-explicar').addEventListener('click',async()=>{
   const resumen=datos.partidos.slice(0,14).map((p,i)=>{
     const x=boleto.probs[i];
     return `${i+1}. ${p.local} (${infoTxt(p.infoLocal)}) - ${p.visitante} (${infoTxt(p.infoVisitante)}): probabilidad casas 1 ${pct(x.pr[0])}, X ${pct(x.pr[1])}, 2 ${pct(x.pr[2])}`+
-      (p.lae?`; jugado por la gente en LAE 1 ${p.lae[0]} %, X ${p.lae[1]} %, 2 ${p.lae[2]} %`:'')+
       `; elegido ${boleto.seleccion[i].map(s=>SIG[s]).join('')}${boleto.seleccion[i].length===2?' (doble)':' (fijo)'}`;
   }).join('\n');
   const p15=datos.partidos[14];
   const plenoTxt=`15. Pleno al 15 ${p15.local} (${infoTxt(p15.infoLocal)}) - ${p15.visitante} (${infoTxt(p15.infoVisitante)}): elegido ${boleto.pleno.pleno.map(g=>g===3?'M':g).join('-')}`+
-    (p15.golesLocal?`; goles probables local 0/1/2/M ${p15.golesLocal.join('/')}, visitante ${p15.golesVisitante.join('/')}`:'')+
-    (p15.golesLaeLocal?`; jugado por la gente local ${p15.golesLaeLocal.join('/')}, visitante ${p15.golesLaeVisitante.join('/')}`:'');
-  const prompt=`Explica en español llano y breve este boleto de quiniela ya hecho: por qué cada signo es fijo o doble según las probabilidades de las casas, el ajuste por forma y clasificación, y los porcentajes jugados por la gente en LAE (entre signos parecidos se cubre el menos jugado porque paga más si sale). No calcules ni propongas signos nuevos, no inventes datos que no estén aquí, no prometas premios y recuerda al final que la casa se queda el 45 %.\n\n${resumen}\n${plenoTxt}`;
+    (p15.golesLocal?`; goles probables local 0/1/2/M ${p15.golesLocal.join('/')}, visitante ${p15.golesVisitante.join('/')}`:'');
+  const prompt=`Explica en español llano y breve este boleto de quiniela ya hecho: por qué cada signo es fijo o doble según las probabilidades de las casas, el ajuste por forma y clasificación. No calcules ni propongas signos nuevos, no inventes datos que no estén aquí, no prometas premios y recuerda al final que la casa se queda el 45 %.\n\n${resumen}\n${plenoTxt}`;
   try{
     const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{
       method:'POST',headers:{'Content-Type':'application/json'},

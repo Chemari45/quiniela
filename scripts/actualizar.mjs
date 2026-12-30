@@ -217,7 +217,7 @@ async function main() {
     id: `jornada-${casas.jornada}-${temporada}-${String((temporada + 1) % 100).padStart(2, '0')}`,
     ejemplo: false,
     jornada: `Jornada ${casas.jornada} · ${rango}`,
-    fuente: 'Boleto oficial de La Quiniela en venta. Probabilidades de casas de apuestas, porcentajes jugados en LAE y clasificación/forma de Primera y Segunda.',
+    fuente: 'Boleto oficial de La Quiniela en venta. Probabilidades de casas de apuestas y clasificación/forma de Primera y Segunda.',
     actualizado: new Date().toISOString(),
     cierre: isoMadrid(ini),
     partidos
