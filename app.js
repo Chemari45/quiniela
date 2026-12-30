@@ -1,5 +1,18 @@
 'use strict';
-const VERSION='v13';
+const VERSION='v14';
+const IMPORTES_VALIDOS=[1.5,3,6,12,24,48];
+function fmtEuro(x){return x.toFixed(2).replace('.',',').replace(/,00$/,'')+' €';}
+function ajustarPresupuesto(importe){
+  const pedido=parseFloat(String(importe).replace(',','.'));
+  if(!isFinite(pedido)||pedido<=0)return null;
+  let elegido=IMPORTES_VALIDOS[0];
+  IMPORTES_VALIDOS.forEach(v=>{if(Math.abs(v-pedido)<Math.abs(elegido-pedido))elegido=v;});
+  const columnas=Math.round(elegido/0.75);
+  return {pedido,presupuesto:elegido,columnas,dobles:Math.round(Math.log2(columnas)),
+    ajustado:Math.abs(elegido-pedido)>0.005};
+}
+let presupuestoActual=ajustarPresupuesto(localStorage.getItem('quiniela-presupuesto')||6)||ajustarPresupuesto(6);
+let avisoPresupuesto='';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -54,9 +67,9 @@ function probabilidades(p){
   return {pr,lh,la,pleno,golesLocal:goles.map(x=>Math.round(x*100)),golesVisitante:golesV.map(x=>Math.round(x*100)),marcador:marcadores[0]};
 }
 function generarBoleto(){
-  const presupuesto=parseFloat(document.getElementById('presupuesto').value);
-  const columnas=Math.round(presupuesto/0.75);
-  const nDobles=Math.round(Math.log2(columnas));
+  const presupuesto=presupuestoActual.presupuesto;
+  const columnas=presupuestoActual.columnas;
+  const nDobles=presupuestoActual.dobles;
   const probs=datos.partidos.slice(0,14).map(probabilidades);
   // Dobles en los partidos más inciertos: mayor probabilidad del segundo signo.
   const orden=probs.map((x,i)=>{
@@ -79,7 +92,7 @@ function generarBoleto(){
     cols=nuevas;
   });
   const plenoP=probabilidades(datos.partidos[14]);
-  boleto={presupuesto,columnas,probs,seleccion,cols,pleno:plenoP};
+  boleto={presupuesto,columnas,dobles:nDobles,probs,seleccion,cols,pleno:plenoP};
   return boleto;
 }
 function simular(){
@@ -138,8 +151,43 @@ function plenoHTML(p){
     +fila(p.visitante,gv,boleto.pleno.pleno[1])
     +`<p class="hint">La casilla en amarillo es la que marcas en la web oficial. M significa 3 goles o más. Los porcentajes son la probabilidad de cada número de goles.</p>`;
 }
+function renderPresupuesto(){
+  const cont=document.getElementById('presupuesto-botones');
+  if(cont)cont.innerHTML=IMPORTES_VALIDOS.map(v=>{
+    const columnas=Math.round(v/0.75),dobles=Math.round(Math.log2(columnas));
+    const on=Math.abs(v-presupuestoActual.presupuesto)<0.005;
+    return `<button type="button" class="presupuesto-btn ${on?'on':''}" data-presupuesto="${v}" aria-pressed="${on}">${fmtEuro(v)}<small>${columnas} columnas · ${dobles} ${dobles===1?'doble':'dobles'}</small></button>`;
+  }).join('');
+  if(cont)cont.querySelectorAll('[data-presupuesto]').forEach(b=>b.addEventListener('click',()=>{
+    aplicarPresupuesto(parseFloat(b.dataset.presupuesto),false);
+  }));
+  const aviso=document.getElementById('presupuesto-aviso');
+  if(aviso)aviso.textContent=avisoPresupuesto;
+  const sub=document.getElementById('sub-presupuesto');
+  if(sub)sub.textContent=`Boleto semanal con probabilidades. Presupuesto: ${fmtEuro(presupuestoActual.presupuesto)} · ${presupuestoActual.columnas} columnas · ${presupuestoActual.dobles} ${presupuestoActual.dobles===1?'doble':'dobles'}.`;
+}
+function aplicarPresupuesto(importe,libre){
+  const ajuste=ajustarPresupuesto(importe);
+  const aviso=document.getElementById('presupuesto-aviso');
+  if(!ajuste){
+    avisoPresupuesto='Escribe un importe válido, por ejemplo 4 u 8.';
+    if(aviso)aviso.textContent=avisoPresupuesto;
+    return;
+  }
+  presupuestoActual=ajuste;
+  localStorage.setItem('quiniela-presupuesto',String(ajuste.presupuesto));
+  if(ajuste.ajustado){
+    avisoPresupuesto=`${fmtEuro(ajuste.pedido)} no es un importe válido de quiniela múltiple, así que lo he ajustado al válido más cercano: ${fmtEuro(ajuste.presupuesto)} (${ajuste.columnas} columnas y ${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'}).`;
+  }else{
+    avisoPresupuesto=`Has elegido ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'} en los partidos más dudosos.`;
+  }
+  const libreInput=document.getElementById('presupuesto-libre');
+  if(libre&&libreInput)libreInput.value=String(ajuste.presupuesto).replace('.',',');
+  if(datos)render();else renderPresupuesto();
+}
 function render(){
   generarBoleto();
+  renderPresupuesto();
   renderCierre();
   document.getElementById('jornada-titulo').textContent=datos.jornada+(datos.ejemplo?' (ejemplo)':'');
   document.getElementById('fuente-datos').textContent=datos.fuente+(datos.actualizado?` Actualizado: ${new Date(datos.actualizado).toLocaleString('es-ES')}.`:'');
@@ -170,7 +218,7 @@ function render(){
   const pl=boleto.pleno.pleno.map(g=>g===3?'M':String(g)).join(' - ');
   document.getElementById('resultado').innerHTML=`
     <h2>Tu boleto de ${boleto.presupuesto.toFixed(2).replace('.',',')} €</h2>
-    <p class="hint">${boleto.columnas} columnas · coste exacto ${boleto.presupuesto.toFixed(2).replace('.',',')} €. Dobles en los partidos más inciertos; un triple gastaría 3 columnas en un solo partido y cubriría menos que tres dobles.</p>
+    <p class="hint">${boleto.columnas} columnas · coste exacto ${boleto.presupuesto.toFixed(2).replace('.',',')} € · ${boleto.dobles} ${boleto.dobles===1?'doble':'dobles'} en los partidos más dudosos. Si subes el importe, se cubre un partido dudoso más por cada vez que duplicas; si lo bajas, se cubre uno menos. Las probabilidades de la tabla también cambian con el importe.</p>
     <div class="boleto">${esc(textoBoleto())}</div>
     <table class="tabla"><tr><th>Mejor columna</th><th>Probabilidad estimada</th></tr>
     ${sim.map((q,k)=>`<tr><td>${10+k} aciertos o más</td><td>${pct(q)}</td></tr>`).join('')}
@@ -198,7 +246,12 @@ async function cargar(){
   else datos=JSON.parse(JSON.stringify(EJEMPLO));
   render();
 }
-document.getElementById('presupuesto').addEventListener('change',render);
+document.getElementById('presupuesto-aplicar').addEventListener('click',()=>{
+  aplicarPresupuesto(document.getElementById('presupuesto-libre').value,true);
+});
+document.getElementById('presupuesto-libre').addEventListener('keydown',ev=>{
+  if(ev.key==='Enter'){ev.preventDefault();aplicarPresupuesto(ev.currentTarget.value,true);}
+});
 document.getElementById('restablecer').addEventListener('click',async()=>{
   localStorage.removeItem('quiniela-datos');datos=null;await cargar();
 });

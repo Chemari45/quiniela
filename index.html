@@ -7,15 +7,15 @@
 <meta name="theme-color" content="#111318">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=14">
 </head>
 <body>
 <header>
   <div class="cab">
     <h1>⚽ 1 X 2</h1>
-    <button id="update-btn" class="update ok">🔄 Actualizar · v13</button>
+    <button id="update-btn" class="update ok">🔄 Actualizar · v14</button>
   </div>
-  <p class="sub">Boleto semanal con probabilidades. Presupuesto: 6 € · 8 columnas.</p>
+  <p class="sub" id="sub-presupuesto">Boleto semanal con probabilidades. Presupuesto: 6 € · 8 columnas.</p>
   <nav class="tabs">
     <button data-view="boleto" class="on">Boleto</button>
     <button data-view="gemini">Gemini</button>
@@ -31,15 +31,19 @@
   <div class="card">
     <h2 id="jornada-titulo">Jornada</h2>
     <p class="hint" id="fuente-datos"></p>
-    <label>Presupuesto semanal
-      <select id="presupuesto">
-        <option value="1.5">1,50 € · 2 columnas</option>
-        <option value="3">3 € · 4 columnas</option>
-        <option value="6" selected>6 € · 8 columnas</option>
-        <option value="12">12 € · 16 columnas</option>
-        <option value="24">24 € · 32 columnas</option>
-      </select>
-    </label>
+    <div class="presupuesto-box">
+      <p class="presupuesto-titulo">¿Cuánto quieres apostar esta semana?</p>
+      <div class="presupuesto-botones" id="presupuesto-botones" role="group" aria-label="Presupuesto semanal"></div>
+      <div class="presupuesto-libre">
+        <label for="presupuesto-libre">O escribe otro importe (€)</label>
+        <div class="presupuesto-libre-fila">
+          <input id="presupuesto-libre" type="number" inputmode="decimal" min="1.5" max="48" step="0.5" placeholder="Ej.: 4 u 8">
+          <button id="presupuesto-aplicar" class="primary" type="button">Usar este importe</button>
+        </div>
+      </div>
+      <p class="hint" id="presupuesto-aviso" role="status"></p>
+      <p class="hint"><strong>Cómo funciona:</strong> cada columna cuesta 0,75 € y el mínimo son 2 columnas (1,50 €). Al duplicar el importe se duplica el número de columnas y se gana un doble más: 1,50 € = 2 columnas y 1 doble; 3 € = 4 columnas y 2 dobles; 6 € = 8 columnas y 3 dobles; 12 € = 16 columnas y 4 dobles; 24 € = 32 columnas y 5 dobles; 48 € = 64 columnas y 6 dobles. Un doble significa marcar dos signos en un partido dudoso. <strong>A más dobles, más partidos dudosos quedan cubiertos</strong> y menos dependes de acertar un único signo, pero también pagas más. Toca un importe y el boleto y las probabilidades de abajo cambian al momento. Tu elección se recuerda en este móvil.</p>
+    </div>
     <div id="partidos"></div>
     <p class="hint">Puedes tocar cualquier equipo para cambiar su nombre y su fuerza (Elo). Los cambios se guardan en este móvil.</p>
     <button id="restablecer" class="secundario">Restablecer datos de la jornada</button>
@@ -67,6 +71,6 @@
   </div>
 </section>
 </main>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
