@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v4';
+const VERSION='v5';
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -223,7 +223,7 @@ if('serviceWorker' in navigator){
 }
 const btnUpd=document.getElementById('update-btn');
 if(btnUpd)btnUpd.addEventListener('click',async()=>{
-  btnUpd.textContent='● actualizando…';
+  btnUpd.textContent='🔄 Actualizando…';
   try{
     const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));
     const regs=await navigator.serviceWorker.getRegistrations();

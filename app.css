@@ -5,7 +5,7 @@ header{padding:14px;background:linear-gradient(180deg,#2e323c,#17191f);border-bo
 .cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
 h1{margin:0;font-size:1.45em}
 .sub{margin:6px 0 0;color:var(--suave)}
-.update{border:0;border-radius:999px;padding:6px 11px;font-weight:800;background:#ffffff22;color:#b7f0c4}
+.update{white-space:nowrap;border:0;border-radius:999px;padding:6px 11px;font-weight:800;background:#ffffff22;color:#b7f0c4}
 .tabs{display:flex;gap:8px;margin-top:12px}
 .tabs button{flex:1;border:2px solid #ffffff66;background:transparent;color:#fff;border-radius:999px;padding:9px;font-weight:800}
 .tabs button.on{background:var(--oro);color:#17191f;border-color:var(--oro)}
