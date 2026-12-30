@@ -1,0 +1,27 @@
+name: Actualizar jornada
+on:
+  schedule:
+    - cron: '0 6 * * 2'
+    - cron: '0 6 * * 5'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Descargar partidos y generar data/jornada.json
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: node scripts/actualizar.mjs
+      - name: Guardar cambios si los hay
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jornada.json
+          git diff --cached --quiet || git commit -m "Jornada actualizada $(date +%F)"
+          git push
