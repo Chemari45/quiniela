@@ -1,18 +1,34 @@
 'use strict';
-const VERSION='v14';
+const VERSION='v15';
 const IMPORTES_VALIDOS=[1.5,3,6,12,24,48];
 function fmtEuro(x){return x.toFixed(2).replace('.',',').replace(/,00$/,'')+' €';}
+function datosImporte(elegido,pedido){
+  const columnas=Math.round(elegido/0.75);
+  const siguiente=IMPORTES_VALIDOS.find(v=>v>elegido+0.005)||null;
+  return {pedido,presupuesto:elegido,columnas,dobles:Math.round(Math.log2(columnas)),
+    ajustado:Math.abs(elegido-pedido)>0.005,siguiente,
+    siguienteColumnas:siguiente?Math.round(siguiente/0.75):null,
+    siguienteDobles:siguiente?Math.round(Math.log2(Math.round(siguiente/0.75))):null};
+}
 function ajustarPresupuesto(importe){
+  // Importe exacto de botón o guardado: se queda en el válido que sea.
   const pedido=parseFloat(String(importe).replace(',','.'));
   if(!isFinite(pedido)||pedido<=0)return null;
   let elegido=IMPORTES_VALIDOS[0];
   IMPORTES_VALIDOS.forEach(v=>{if(Math.abs(v-pedido)<Math.abs(elegido-pedido))elegido=v;});
-  const columnas=Math.round(elegido/0.75);
-  return {pedido,presupuesto:elegido,columnas,dobles:Math.round(Math.log2(columnas)),
-    ajustado:Math.abs(elegido-pedido)>0.005};
+  return datosImporte(elegido,pedido);
+}
+function ajustarPresupuestoLibre(importe){
+  // Cantidad escrita libre: el válido más alto que NO pase de lo escrito.
+  const pedido=parseFloat(String(importe).replace(',','.'));
+  if(!isFinite(pedido)||pedido<=0)return null;
+  const validos=IMPORTES_VALIDOS.filter(v=>v<=pedido+0.005);
+  const elegido=validos.length?validos[validos.length-1]:IMPORTES_VALIDOS[0];
+  return datosImporte(elegido,pedido);
 }
 let presupuestoActual=ajustarPresupuesto(localStorage.getItem('quiniela-presupuesto')||6)||ajustarPresupuesto(6);
 let avisoPresupuesto='';
+let siguientePresupuesto=null;
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -163,26 +179,39 @@ function renderPresupuesto(){
   }));
   const aviso=document.getElementById('presupuesto-aviso');
   if(aviso)aviso.textContent=avisoPresupuesto;
+  const btnSiguiente=document.getElementById('presupuesto-siguiente');
+  if(btnSiguiente){
+    if(siguientePresupuesto){
+      const columnas=Math.round(siguientePresupuesto/0.75);
+      const dobles=Math.round(Math.log2(columnas));
+      btnSiguiente.textContent=`⬆ Si quieres subir: ${fmtEuro(siguientePresupuesto)} · ${columnas} columnas · ${dobles} dobles`;
+      btnSiguiente.classList.remove('hidden');
+    }else btnSiguiente.classList.add('hidden');
+  }
   const sub=document.getElementById('sub-presupuesto');
   if(sub)sub.textContent=`Boleto semanal con probabilidades. Presupuesto: ${fmtEuro(presupuestoActual.presupuesto)} · ${presupuestoActual.columnas} columnas · ${presupuestoActual.dobles} ${presupuestoActual.dobles===1?'doble':'dobles'}.`;
 }
 function aplicarPresupuesto(importe,libre){
-  const ajuste=ajustarPresupuesto(importe);
+  const ajuste=libre?ajustarPresupuestoLibre(importe):ajustarPresupuesto(importe);
   const aviso=document.getElementById('presupuesto-aviso');
   if(!ajuste){
-    avisoPresupuesto='Escribe un importe válido, por ejemplo 4 u 8.';
+    avisoPresupuesto='Escribe una cantidad, por ejemplo 4, 14 o 17.';
     if(aviso)aviso.textContent=avisoPresupuesto;
     return;
   }
   presupuestoActual=ajuste;
+  siguientePresupuesto=ajuste.siguiente;
   localStorage.setItem('quiniela-presupuesto',String(ajuste.presupuesto));
-  if(ajuste.ajustado){
-    avisoPresupuesto=`${fmtEuro(ajuste.pedido)} no es un importe válido de quiniela múltiple, así que lo he ajustado al válido más cercano: ${fmtEuro(ajuste.presupuesto)} (${ajuste.columnas} columnas y ${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'}).`;
+  const doblesTxt=`${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'}`;
+  if(libre&&ajuste.pedido<IMPORTES_VALIDOS[0]-0.005){
+    avisoPresupuesto=`Has escrito ${fmtEuro(ajuste.pedido)}, pero el mínimo de la quiniela son ${fmtEuro(IMPORTES_VALIDOS[0])}. Te he hecho el boleto de ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${doblesTxt}.`;
+  }else if(libre&&ajuste.ajustado){
+    const sobra=ajuste.pedido-ajuste.presupuesto;
+    avisoPresupuesto=`Has escrito ${fmtEuro(ajuste.pedido)}. Con eso puedes apostar ${fmtEuro(ajuste.presupuesto)} sin pasarte: ${ajuste.columnas} columnas y ${doblesTxt} en los partidos más dudosos. Te sobran ${fmtEuro(sobra)}.`+
+      (ajuste.siguiente?` El siguiente importe válido sería ${fmtEuro(ajuste.siguiente)} (${ajuste.siguienteColumnas} columnas y ${ajuste.siguienteDobles} dobles).`:' Es el importe más alto de la app.');
   }else{
-    avisoPresupuesto=`Has elegido ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'} en los partidos más dudosos.`;
+    avisoPresupuesto=`Has elegido ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${doblesTxt} en los partidos más dudosos.`;
   }
-  const libreInput=document.getElementById('presupuesto-libre');
-  if(libre&&libreInput)libreInput.value=String(ajuste.presupuesto).replace('.',',');
   if(datos)render();else renderPresupuesto();
 }
 function render(){
@@ -251,6 +280,9 @@ document.getElementById('presupuesto-aplicar').addEventListener('click',()=>{
 });
 document.getElementById('presupuesto-libre').addEventListener('keydown',ev=>{
   if(ev.key==='Enter'){ev.preventDefault();aplicarPresupuesto(ev.currentTarget.value,true);}
+});
+document.getElementById('presupuesto-siguiente').addEventListener('click',()=>{
+  if(siguientePresupuesto)aplicarPresupuesto(siguientePresupuesto,false);
 });
 document.getElementById('restablecer').addEventListener('click',async()=>{
   localStorage.removeItem('quiniela-datos');datos=null;await cargar();
