@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#111318">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body>
 <header>
   <div class="cab">
     <h1>⚽ 1 X 2</h1>
-    <button id="update-btn" class="update ok">🔄 Actualizar · v15</button>
+    <button id="update-btn" class="update ok">🔄 Actualizar · v16</button>
   </div>
   <p class="sub" id="sub-presupuesto">Boleto semanal con probabilidades. Presupuesto: 6 € · 8 columnas.</p>
   <nav class="tabs">
@@ -42,8 +42,11 @@
         </div>
       </div>
       <p class="hint" id="presupuesto-aviso" role="status"></p>
-      <button id="presupuesto-siguiente" class="secundario ancho hidden" type="button"></button>
-      <p class="hint"><strong>Cómo funciona:</strong> cada columna cuesta 0,75 € y el mínimo son 2 columnas (1,50 €). Al duplicar el importe se duplica el número de columnas y se gana un doble más: 1,50 € = 2 columnas y 1 doble; 3 € = 4 columnas y 2 dobles; 6 € = 8 columnas y 3 dobles; 12 € = 16 columnas y 4 dobles; 24 € = 32 columnas y 5 dobles; 48 € = 64 columnas y 6 dobles. Un doble significa marcar dos signos en un partido dudoso. <strong>A más dobles, más partidos dudosos quedan cubiertos</strong> y menos dependes de acertar un único signo, pero también pagas más. Toca un importe y el boleto y las probabilidades de abajo cambian al momento. Si escribes una cantidad cualquiera, por ejemplo 14 €, la app te hace el boleto con el importe válido más alto que no pase de lo escrito (12 €, 4 dobles) y te enseña el siguiente por si quieres subir (24 €, 5 dobles). Luego trasladas los signos en amarillo a la web oficial. Tu elección se recuerda en este móvil.</p>
+      <div id="presupuesto-eleccion" class="presupuesto-eleccion hidden">
+        <button id="presupuesto-bajo" class="primary" type="button"></button>
+        <button id="presupuesto-alto" class="secundario" type="button"></button>
+      </div>
+      <p class="hint"><strong>Cómo funciona:</strong> cada columna cuesta 0,75 € y el mínimo son 2 columnas (1,50 €). Al duplicar el importe se duplica el número de columnas y se gana un doble más: 1,50 € = 2 columnas y 1 doble; 3 € = 4 columnas y 2 dobles; 6 € = 8 columnas y 3 dobles; 12 € = 16 columnas y 4 dobles; 24 € = 32 columnas y 5 dobles; 48 € = 64 columnas y 6 dobles. Un doble significa marcar dos signos en un partido dudoso. <strong>A más dobles, más partidos dudosos quedan cubiertos</strong> y menos dependes de acertar un único signo, pero también pagas más. Toca un importe y el boleto y las probabilidades de abajo cambian al momento. Si escribes una cantidad cualquiera, por ejemplo 10 €, la app no hace nada hasta que tú decidas: te avisa de que te puede hacer el boleto de 6 € y de que la siguiente cantidad sería 12 €, por encima de tus 10, y tú tocas «Hazme el boleto con 6» o «Hazme el boleto con 12». Luego trasladas los signos en amarillo a la web oficial. Tu elección se recuerda en este móvil.</p>
     </div>
     <div id="partidos"></div>
     <p class="hint">Puedes tocar cualquier equipo para cambiar su nombre y su fuerza (Elo). Los cambios se guardan en este móvil.</p>
@@ -72,6 +75,6 @@
   </div>
 </section>
 </main>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

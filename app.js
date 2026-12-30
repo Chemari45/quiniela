@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v15';
+const VERSION='v16';
 const IMPORTES_VALIDOS=[1.5,3,6,12,24,48];
 function fmtEuro(x){return x.toFixed(2).replace('.',',').replace(/,00$/,'')+' €';}
 function datosImporte(elegido,pedido){
@@ -28,7 +28,7 @@ function ajustarPresupuestoLibre(importe){
 }
 let presupuestoActual=ajustarPresupuesto(localStorage.getItem('quiniela-presupuesto')||6)||ajustarPresupuesto(6);
 let avisoPresupuesto='';
-let siguientePresupuesto=null;
+let eleccionPendiente=null;
 const SIG=['1','X','2'];
 const EJEMPLO={
   ejemplo:true,
@@ -179,39 +179,55 @@ function renderPresupuesto(){
   }));
   const aviso=document.getElementById('presupuesto-aviso');
   if(aviso)aviso.textContent=avisoPresupuesto;
-  const btnSiguiente=document.getElementById('presupuesto-siguiente');
-  if(btnSiguiente){
-    if(siguientePresupuesto){
-      const columnas=Math.round(siguientePresupuesto/0.75);
-      const dobles=Math.round(Math.log2(columnas));
-      btnSiguiente.textContent=`⬆ Si quieres subir: ${fmtEuro(siguientePresupuesto)} · ${columnas} columnas · ${dobles} dobles`;
-      btnSiguiente.classList.remove('hidden');
-    }else btnSiguiente.classList.add('hidden');
+  const eleccion=document.getElementById('presupuesto-eleccion');
+  if(eleccion){
+    if(eleccionPendiente){
+      const btnBajo=document.getElementById('presupuesto-bajo');
+      const btnAlto=document.getElementById('presupuesto-alto');
+      btnBajo.textContent=`Hazme el boleto con ${fmtEuro(eleccionPendiente.bajo)}`;
+      if(eleccionPendiente.alto){
+        btnAlto.textContent=`Hazme el boleto con ${fmtEuro(eleccionPendiente.alto)}`;
+        btnAlto.classList.remove('hidden');
+      }else btnAlto.classList.add('hidden');
+      eleccion.classList.remove('hidden');
+    }else eleccion.classList.add('hidden');
   }
   const sub=document.getElementById('sub-presupuesto');
   if(sub)sub.textContent=`Boleto semanal con probabilidades. Presupuesto: ${fmtEuro(presupuestoActual.presupuesto)} · ${presupuestoActual.columnas} columnas · ${presupuestoActual.dobles} ${presupuestoActual.dobles===1?'doble':'dobles'}.`;
 }
 function aplicarPresupuesto(importe,libre){
-  const ajuste=libre?ajustarPresupuestoLibre(importe):ajustarPresupuesto(importe);
   const aviso=document.getElementById('presupuesto-aviso');
+  if(libre){
+    const ajuste=ajustarPresupuestoLibre(importe);
+    if(!ajuste){
+      avisoPresupuesto='Escribe una cantidad, por ejemplo 4, 10, 14 o 17.';
+      if(aviso)aviso.textContent=avisoPresupuesto;
+      return;
+    }
+    if(ajuste.ajustado){
+      // Antes de hacer nada: avisar de las dos opciones y que él decida.
+      eleccionPendiente={pedido:ajuste.pedido,bajo:ajuste.presupuesto,alto:ajuste.siguiente};
+      if(ajuste.pedido<IMPORTES_VALIDOS[0]-0.005){
+        avisoPresupuesto=`Has escrito ${fmtEuro(ajuste.pedido)}, pero el mínimo de la quiniela son ${fmtEuro(IMPORTES_VALIDOS[0])}. Te puedo hacer el boleto de ${fmtEuro(ajuste.presupuesto)} (${ajuste.columnas} columnas y ${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'}). Tú decides:`;
+      }else if(ajuste.siguiente){
+        avisoPresupuesto=`Te puedo hacer el boleto de ${fmtEuro(ajuste.presupuesto)} (${ajuste.columnas} columnas y ${ajuste.dobles} dobles); la siguiente cantidad sería ${fmtEuro(ajuste.siguiente)} (${ajuste.siguienteColumnas} columnas y ${ajuste.siguienteDobles} dobles), por encima de tus ${fmtEuro(ajuste.pedido)}. Tú decides:`;
+      }else{
+        avisoPresupuesto=`Has escrito ${fmtEuro(ajuste.pedido)}. El importe más alto de la app es ${fmtEuro(ajuste.presupuesto)} (${ajuste.columnas} columnas y ${ajuste.dobles} dobles). Tú decides:`;
+      }
+      renderPresupuesto();
+      return;
+    }
+  }
+  const ajuste=ajustarPresupuesto(importe);
   if(!ajuste){
-    avisoPresupuesto='Escribe una cantidad, por ejemplo 4, 14 o 17.';
+    avisoPresupuesto='Escribe una cantidad, por ejemplo 4, 10, 14 o 17.';
     if(aviso)aviso.textContent=avisoPresupuesto;
     return;
   }
+  eleccionPendiente=null;
   presupuestoActual=ajuste;
-  siguientePresupuesto=ajuste.siguiente;
   localStorage.setItem('quiniela-presupuesto',String(ajuste.presupuesto));
-  const doblesTxt=`${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'}`;
-  if(libre&&ajuste.pedido<IMPORTES_VALIDOS[0]-0.005){
-    avisoPresupuesto=`Has escrito ${fmtEuro(ajuste.pedido)}, pero el mínimo de la quiniela son ${fmtEuro(IMPORTES_VALIDOS[0])}. Te he hecho el boleto de ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${doblesTxt}.`;
-  }else if(libre&&ajuste.ajustado){
-    const sobra=ajuste.pedido-ajuste.presupuesto;
-    avisoPresupuesto=`Has escrito ${fmtEuro(ajuste.pedido)}. Con eso puedes apostar ${fmtEuro(ajuste.presupuesto)} sin pasarte: ${ajuste.columnas} columnas y ${doblesTxt} en los partidos más dudosos. Te sobran ${fmtEuro(sobra)}.`+
-      (ajuste.siguiente?` El siguiente importe válido sería ${fmtEuro(ajuste.siguiente)} (${ajuste.siguienteColumnas} columnas y ${ajuste.siguienteDobles} dobles).`:' Es el importe más alto de la app.');
-  }else{
-    avisoPresupuesto=`Has elegido ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${doblesTxt} en los partidos más dudosos.`;
-  }
+  avisoPresupuesto=`Has elegido ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'} en los partidos más dudosos. El boleto de abajo ya es de ese importe.`;
   if(datos)render();else renderPresupuesto();
 }
 function render(){
@@ -281,8 +297,11 @@ document.getElementById('presupuesto-aplicar').addEventListener('click',()=>{
 document.getElementById('presupuesto-libre').addEventListener('keydown',ev=>{
   if(ev.key==='Enter'){ev.preventDefault();aplicarPresupuesto(ev.currentTarget.value,true);}
 });
-document.getElementById('presupuesto-siguiente').addEventListener('click',()=>{
-  if(siguientePresupuesto)aplicarPresupuesto(siguientePresupuesto,false);
+document.getElementById('presupuesto-bajo').addEventListener('click',()=>{
+  if(eleccionPendiente)aplicarPresupuesto(eleccionPendiente.bajo,false);
+});
+document.getElementById('presupuesto-alto').addEventListener('click',()=>{
+  if(eleccionPendiente&&eleccionPendiente.alto)aplicarPresupuesto(eleccionPendiente.alto,false);
 });
 document.getElementById('restablecer').addEventListener('click',async()=>{
   localStorage.removeItem('quiniela-datos');datos=null;await cargar();
