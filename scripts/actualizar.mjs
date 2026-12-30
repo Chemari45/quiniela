@@ -1,13 +1,19 @@
 // Actualiza data/jornada.json con el boleto real de La Quiniela en venta.
 // Fuentes públicas gratuitas, sin clave:
 //  - casasdeapuestas.io/quiniela/ : boleto en orden, equipos y día/hora, cuotas 1/X/2.
-//  - laranadetrespatas.com/la-quiniela : porcentajes de casas 1/X/2 y goles del Pleno al 15.
+//  - laranadetrespatas.com/la-quiniela : porcentajes de casas 1/X/2, porcentajes jugados
+//    por la gente en LAE y goles del Pleno al 15.
+//  - statsbrain.ai : clasificación y forma (últimos 5) de Primera y Segunda, sin clave.
 // Si algo falla o no parsea, sale sin tocar el JSON anterior y sin fallar el workflow.
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 const URL_CASAS = 'https://www.casasdeapuestas.io/quiniela/';
 const URL_RANA = 'https://www.laranadetrespatas.com/la-quiniela';
+const URL_TABLAS = [
+  { division: 'Primera', url: 'https://statsbrain.ai/es/liga/la-liga-spain-564' },
+  { division: 'Segunda', url: 'https://statsbrain.ai/es/liga/la-liga-2-spain-567' }
+];
 
 async function descargar(url) {
   const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'es-ES,es;q=0.9' }, signal: AbortSignal.timeout(30000) });
@@ -90,29 +96,75 @@ function parseRana(html) {
   const t = texto(html);
   const mj = t.match(/Porcentajes de la jornada\s+(\d+)\s+de La Quiniela/i);
   if (!mj) throw new Error('laranadetrespatas: no se encontró la jornada');
-  const probs = [];
+  const probs = [], lae = [];
   const ini = t.indexOf('LAE 1 / X / 2');
   const fin = t.indexOf('Pleno al 15', ini);
   const tabla = ini >= 0 && fin > ini ? t.slice(ini, fin) : t;
-  const re = /(?<![\d.])(1[0-4]|[1-9])(?![\d.])\s+[^\d]{2,60}?\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+\d{1,3}\s*\/\s*\d{1,3}\s*\/\s*\d{1,3}/g;
+  const re = /(?<![\d.])(1[0-4]|[1-9])(?![\d.])\s+[^\d]{2,60}?\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*\/\s*(\d{1,3})\s*\/\s*(\d{1,3})/g;
   let m;
   while ((m = re.exec(tabla)) && probs.length < 14) {
     if (+m[1] !== probs.length + 1) continue;
     const p = [+m[2], +m[3], +m[4]];
     if (p.some(x => x < 1 || x > 99) || p.reduce((a, b) => a + b, 0) < 90 || p.reduce((a, b) => a + b, 0) > 110) continue;
     probs.push(p);
+    const l = [+m[5], +m[6], +m[7]];
+    lae.push(l.reduce((a, b) => a + b, 0) >= 90 && l.reduce((a, b) => a + b, 0) <= 110 ? l : null);
   }
   if (probs.length !== 14) throw new Error('laranadetrespatas: solo ' + probs.length + ' filas de porcentajes');
   // Pleno: dos filas "EQUIPO Local/Visitante g0 g1 g2 gM lae/lae/lae/lae"
-  const goles = [];
-  const reG = /\b(Local|Visitante)\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+\d{1,3}\s*\/\s*\d{1,3}\s*\/\s*\d{1,3}\s*\/\s*\d{1,3}/g;
+  const goles = [], golesLae = [];
+  const reG = /\b(Local|Visitante)\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*\/\s*(\d{1,3})\s*\/\s*(\d{1,3})\s*\/\s*(\d{1,3})/g;
   while ((m = reG.exec(t)) && goles.length < 2) {
     const g = [+m[2], +m[3], +m[4], +m[5]];
     if (g.reduce((a, b) => a + b, 0) < 90 || g.reduce((a, b) => a + b, 0) > 110) continue;
     goles.push(g);
+    const gl = [+m[6], +m[7], +m[8], +m[9]];
+    golesLae.push(gl.reduce((a, b) => a + b, 0) >= 90 && gl.reduce((a, b) => a + b, 0) <= 110 ? gl : null);
   }
   if (goles.length !== 2) throw new Error('laranadetrespatas: no se parsearon los goles del Pleno');
-  return { jornada: +mj[1], probs, golesLocal: goles[0], golesVisitante: goles[1] };
+  return { jornada: +mj[1], probs, lae, golesLocal: goles[0], golesVisitante: goles[1], golesLaeLocal: golesLae[0], golesLaeVisitante: golesLae[1] };
+}
+
+
+// --- statsbrain.ai: clasificación y forma (últimos 5) ---
+function normalizaNombre(n) {
+  return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(fc|cf|cd|ud|rcd|rc|sd|ca|ce|de|la|el)\b/g, ' ')
+    .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+const ALIAS = { 'atletico madrid': 'atletico de madrid', 'athletic bilbao': 'athletic club', 'betis': 'real betis', 'celta': 'celta vigo', 'deportivo': 'deportivo a coruna', 'alaves': 'deportivo alaves', 'oviedo': 'real oviedo', 'valladolid': 'real valladolid', 'barcelona': 'barcelona', 'espanol': 'espanyol' };
+function parseTabla(html, division) {
+  const t = texto(html);
+  const ini = t.indexOf('Forma');
+  const tabla = ini >= 0 ? t.slice(ini, ini + 6000) : t;
+  const equipos = new Map();
+  const re = /(?<![\d.])([1-9]|1\d|2[0-2])(?![\d.])\s+([A-ZÁÉÍÓÚÑ][^\d]{2,40}?)\s+(\d{1,2})\s+\d{1,2}\s+\d{1,2}\s+\d{1,2}\s+\d{1,3}:\d{1,3}\s+(\d{1,3})\s+([GEP](?:\s[GEP]){9})\b/g;
+  let m;
+  while ((m = re.exec(tabla))) {
+    const pos = +m[1];
+    if (equipos.size && pos !== equipos.size + 1) continue;
+    const nombre = m[2].trim();
+    equipos.set(normalizaNombre(nombre), { division, pos, pj: +m[3], pts: +m[4], forma: m[5].split(' ').filter((_, i) => i % 2 === 0).join('') });
+    if (equipos.size >= 22) break;
+  }
+  if (equipos.size < 18) throw new Error('statsbrain ' + division + ': solo ' + equipos.size + ' equipos');
+  return equipos;
+}
+async function descargarTablas() {
+  const todas = new Map();
+  for (const { division, url } of URL_TABLAS) {
+    try {
+      const equipos = parseTabla(await descargar(url), division);
+      for (const [k, v] of equipos) if (!todas.has(k)) todas.set(k, v);
+      console.log('Tabla', division, ':', equipos.size, 'equipos');
+    } catch (e) { console.log('Sin tabla de', division, '(' + e.message + ')'); }
+  }
+  return todas.size ? todas : null;
+}
+function infoEquipo(tablas, nombre) {
+  if (!tablas) return null;
+  const clave = normalizaNombre(nombre);
+  return tablas.get(clave) || tablas.get(ALIAS[clave]) || null;
 }
 
 function probDesdeCuotas(c) {
@@ -144,13 +196,16 @@ async function main() {
     if (rana.jornada !== casas.jornada) { console.log('Jornadas distintas entre fuentes; se usan cuotas.'); rana = null; }
   } catch (e) { console.log('Sin porcentajes de La Rana (' + e.message + '); se usan cuotas.'); }
   if (!rana && !casas.cuotas) throw new Error('Ni porcentajes ni cuotas disponibles');
+  const tablas = await descargarTablas();
 
   const partidos = casas.partidos.map((p, i) => {
     const base = { local: p.local, visitante: p.visitante, fecha: p.fecha, fechaISO: p.fechaISO };
-    if (i < 14) return { ...base, prob: rana ? rana.probs[i] : probDesdeCuotas(casas.cuotas[i]), pleno: false };
+    const info = { infoLocal: infoEquipo(tablas, p.local), infoVisitante: infoEquipo(tablas, p.visitante) };
+    if (i < 14) return { ...base, prob: rana ? rana.probs[i] : probDesdeCuotas(casas.cuotas[i]), lae: rana ? rana.lae[i] : null, ...info, pleno: false };
     const goles = rana ? [rana.golesLocal, rana.golesVisitante]
       : golesDesdeProb(probDesdeCuotas(casas.cuotas[14]));
-    return { ...base, pleno: true, golesLocal: goles[0], golesVisitante: goles[1] };
+    return { ...base, pleno: true, golesLocal: goles[0], golesVisitante: goles[1],
+      golesLaeLocal: rana ? rana.golesLaeLocal : null, golesLaeVisitante: rana ? rana.golesLaeVisitante : null, ...info };
   });
   const fechas = casas.partidos.map(p => p._f).sort((a, b) => a.utc - b.utc);
   const ini = fechas[0], fin = fechas[fechas.length - 1];
@@ -162,7 +217,7 @@ async function main() {
     id: `jornada-${casas.jornada}-${temporada}-${String((temporada + 1) % 100).padStart(2, '0')}`,
     ejemplo: false,
     jornada: `Jornada ${casas.jornada} · ${rango}`,
-    fuente: 'Boleto oficial de La Quiniela en venta. Probabilidades 1/X/2 de casas de apuestas.',
+    fuente: 'Boleto oficial de La Quiniela en venta. Probabilidades de casas de apuestas, porcentajes jugados en LAE y clasificación/forma de Primera y Segunda.',
     actualizado: new Date().toISOString(),
     cierre: isoMadrid(ini),
     partidos

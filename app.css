@@ -56,3 +56,7 @@ details summary{color:var(--suave);cursor:pointer;margin-top:8px;font-size:.92em
 .enlace-oficial a{color:var(--oro);font-weight:800}
 .ancho{width:100%}
 #copiar-enlace.ok{background:var(--verde);color:#fff;border-color:var(--verde)}
+
+.signo .lae{display:block;margin-top:4px;color:#ffd166}
+.hint.lae{color:#ffd166}
+.hint.info{margin:6px 0 0}
