@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v16';
+const VERSION='v17';
 const IMPORTES_VALIDOS=[1.5,3,6,12,24,48];
 function fmtEuro(x){return x.toFixed(2).replace('.',',').replace(/,00$/,'')+' €';}
 function datosImporte(elegido,pedido){
@@ -346,8 +346,8 @@ document.getElementById('gemini-explicar').addEventListener('click',async()=>{
     (p15.golesLocal?`; goles probables local 0/1/2/M ${p15.golesLocal.join('/')}, visitante ${p15.golesVisitante.join('/')}`:'');
   const prompt=`Explica en español llano y breve este boleto de quiniela ya hecho: por qué cada signo es fijo o doble según las probabilidades de las casas, el ajuste por forma y clasificación. No calcules ni propongas signos nuevos, no inventes datos que no estén aquí, no prometas premios y recuerda al final que la casa se queda el 45 %.\n\n${resumen}\n${plenoTxt}`;
   try{
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{
-      method:'POST',headers:{'Content-Type':'application/json'},
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
+      method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
       body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
     });
     const j=await r.json();
