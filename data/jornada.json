@@ -1,407 +1,489 @@
 {
-  "id": "jornada-33-2026-27",
-  "ejemplo": false,
-  "jornada": "Jornada 33 · 2–4 enero 2027",
-  "fuente": "Boleto oficial de La Quiniela en venta. Probabilidades de casas de apuestas y clasificación/forma de Primera y Segunda.",
-  "actualizado": "2026-12-30T02:03:03.797Z",
-  "cierre": "2027-01-02T14:00:00+01:00",
-  "partidos": [
-    {
-      "local": "Rayo Vallecano",
-      "visitante": "Atlético de Madrid",
-      "fecha": "sáb 2 · 14:00",
-      "fechaISO": "2027-01-02T14:00:00+01:00",
-      "prob": [
-        21,
-        24,
-        55
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 11,
-        "pj": 17,
-        "pts": 21,
-        "forma": "GGPPG"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 3,
-        "pj": 18,
-        "pts": 38,
-        "forma": "GPPEG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Levante",
-      "visitante": "Valencia",
-      "fecha": "sáb 2 · 16:15",
-      "fechaISO": "2027-01-02T16:15:00+01:00",
-      "prob": [
-        38,
-        28,
-        34
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 18,
-        "pj": 17,
-        "pts": 13,
-        "forma": "EPPEP"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 15,
-        "pj": 17,
-        "pts": 17,
-        "forma": "GEGEP"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Real Sociedad",
-      "visitante": "Osasuna",
-      "fecha": "sáb 2 · 18:30",
-      "fechaISO": "2027-01-02T18:30:00+01:00",
-      "prob": [
-        58,
-        23,
-        19
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 8,
-        "pj": 18,
-        "pts": 25,
-        "forma": "PPPGP"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 14,
-        "pj": 17,
-        "pts": 19,
-        "forma": "GEGPP"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Villarreal",
-      "visitante": "Sevilla",
-      "fecha": "dom 3 · 14:00",
-      "fechaISO": "2027-01-03T14:00:00+01:00",
-      "prob": [
-        50,
-        25,
-        25
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 7,
-        "pj": 17,
-        "pts": 27,
-        "forma": "PGGGG"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 5,
-        "pj": 17,
-        "pts": 29,
-        "forma": "EGGEG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Real Madrid",
-      "visitante": "Getafe",
-      "fecha": "dom 3 · 16:15",
-      "fechaISO": "2027-01-03T16:15:00+01:00",
-      "prob": [
-        87,
-        9,
-        4
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 2,
-        "pj": 18,
-        "pts": 43,
-        "forma": "PGEGG"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 16,
-        "pj": 17,
-        "pts": 16,
-        "forma": "PEPPG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Málaga",
-      "visitante": "Elche",
-      "fecha": "dom 3 · 18:30",
-      "fechaISO": "2027-01-03T18:30:00+01:00",
-      "prob": [
-        37,
-        27,
-        36
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 20,
-        "pj": 17,
-        "pts": 5,
-        "forma": "PPPPP"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 19,
-        "pj": 17,
-        "pts": 12,
-        "forma": "EPPEP"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Racing de Santander",
-      "visitante": "Athletic Club",
-      "fecha": "dom 3 · 18:30",
-      "fechaISO": "2027-01-03T18:30:00+01:00",
-      "prob": [
-        23,
-        23,
-        54
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 12,
-        "pj": 17,
-        "pts": 21,
-        "forma": "GGPEP"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 6,
-        "pj": 17,
-        "pts": 27,
-        "forma": "GEGEG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Celta",
-      "visitante": "Deportivo",
-      "fecha": "dom 3 · 21:00",
-      "fechaISO": "2027-01-03T21:00:00+01:00",
-      "prob": [
-        50,
-        27,
-        23
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 17,
-        "pj": 17,
-        "pts": 14,
-        "forma": "PPPEP"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 13,
-        "pj": 17,
-        "pts": 19,
-        "forma": "PPGEP"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Real Betis",
-      "visitante": "Alavés",
-      "fecha": "lun 4 · 21:00",
-      "fechaISO": "2027-01-04T21:00:00+01:00",
-      "prob": [
-        57,
-        23,
-        20
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 4,
-        "pj": 17,
-        "pts": 31,
-        "forma": "EPGEP"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 9,
-        "pj": 17,
-        "pts": 24,
-        "forma": "GGEEG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Girona",
-      "visitante": "Sabadell",
-      "fecha": "sáb 2 · 16:15",
-      "fechaISO": "2027-01-02T16:15:00+01:00",
-      "prob": [
-        50,
-        27,
-        23
-      ],
-      "infoLocal": {
-        "division": "Segunda",
-        "pos": 7,
-        "pj": 19,
-        "pts": 31,
-        "forma": "GPGEP"
-      },
-      "infoVisitante": {
-        "division": "Segunda",
-        "pos": 13,
-        "pj": 19,
-        "pts": 25,
-        "forma": "EEEEG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Real Valladolid",
-      "visitante": "Burgos",
-      "fecha": "sáb 2 · 18:30",
-      "fechaISO": "2027-01-02T18:30:00+01:00",
-      "prob": [
-        49,
-        27,
-        24
-      ],
-      "infoLocal": {
-        "division": "Segunda",
-        "pos": 9,
-        "pj": 19,
-        "pts": 28,
-        "forma": "EGPGG"
-      },
-      "infoVisitante": {
-        "division": "Segunda",
-        "pos": 3,
-        "pj": 19,
-        "pts": 33,
-        "forma": "GPGPG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Granada",
-      "visitante": "Almería",
-      "fecha": "sáb 2 · 21:00",
-      "fechaISO": "2027-01-02T21:00:00+01:00",
-      "prob": [
-        37,
-        28,
-        35
-      ],
-      "infoLocal": {
-        "division": "Segunda",
-        "pos": 6,
-        "pj": 19,
-        "pts": 32,
-        "forma": "GEPEP"
-      },
-      "infoVisitante": {
-        "division": "Segunda",
-        "pos": 2,
-        "pj": 19,
-        "pts": 39,
-        "forma": "GGPEP"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Las Palmas",
-      "visitante": "Tenerife",
-      "fecha": "dom 3 · 18:30",
-      "fechaISO": "2027-01-03T18:30:00+01:00",
-      "prob": [
-        44,
-        29,
-        27
-      ],
-      "infoLocal": {
-        "division": "Segunda",
-        "pos": 11,
-        "pj": 19,
-        "pts": 27,
-        "forma": "GGPEP"
-      },
-      "infoVisitante": {
-        "division": "Segunda",
-        "pos": 14,
-        "pj": 19,
-        "pts": 24,
-        "forma": "PEGPE"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Real Oviedo",
-      "visitante": "Castellón",
-      "fecha": "dom 3 · 18:30",
-      "fechaISO": "2027-01-03T18:30:00+01:00",
-      "prob": [
-        25,
-        27,
-        48
-      ],
-      "infoLocal": {
-        "division": "Segunda",
-        "pos": 12,
-        "pj": 19,
-        "pts": 26,
-        "forma": "PEPGE"
-      },
-      "infoVisitante": {
-        "division": "Segunda",
-        "pos": 1,
-        "pj": 19,
-        "pts": 46,
-        "forma": "EGGGG"
-      },
-      "pleno": false
-    },
-    {
-      "local": "Espanyol",
-      "visitante": "Barcelona",
-      "fecha": "sáb 2 · 21:00",
-      "fechaISO": "2027-01-02T21:00:00+01:00",
-      "pleno": true,
-      "golesLocal": [
-        51,
-        34,
-        12,
-        3
-      ],
-      "golesVisitante": [
-        8,
-        20,
-        26,
-        46
-      ],
-      "infoLocal": {
-        "division": "Primera",
-        "pos": 10,
-        "pj": 17,
-        "pts": 21,
-        "forma": "GEEEG"
-      },
-      "infoVisitante": {
-        "division": "Primera",
-        "pos": 1,
-        "pj": 18,
-        "pts": 51,
-        "forma": "GGGGG"
-      }
-    }
-  ]
+ "id": "jornada-33-2026-27",
+ "ejemplo": false,
+ "jornada": "Jornada 33 · 2–4 enero 2027",
+ "fuente": "Boleto oficial de La Quiniela en venta. Probabilidades de casas de apuestas y clasificación/forma de Primera y Segunda.",
+ "actualizado": "2027-01-01T07:03:54.410Z",
+ "cierre": "2027-01-02T14:00:00+01:00",
+ "partidos": [
+  {
+   "local": "Rayo Vallecano",
+   "visitante": "Atlético de Madrid",
+   "fecha": "sáb 2 · 14:00",
+   "fechaISO": "2027-01-02T14:00:00+01:00",
+   "prob": [
+    20,
+    24,
+    56
+   ],
+   "lae": [
+    11,
+    15,
+    74
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 11,
+    "pj": 17,
+    "pts": 21,
+    "forma": "GGPPG"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 3,
+    "pj": 18,
+    "pts": 38,
+    "forma": "GPPEG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Levante",
+   "visitante": "Valencia",
+   "fecha": "sáb 2 · 16:15",
+   "fechaISO": "2027-01-02T16:15:00+01:00",
+   "prob": [
+    37,
+    28,
+    35
+   ],
+   "lae": [
+    26,
+    34,
+    40
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 18,
+    "pj": 17,
+    "pts": 13,
+    "forma": "EPPEP"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 15,
+    "pj": 17,
+    "pts": 17,
+    "forma": "GEGEP"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Real Sociedad",
+   "visitante": "Osasuna",
+   "fecha": "sáb 2 · 18:30",
+   "fechaISO": "2027-01-02T18:30:00+01:00",
+   "prob": [
+    58,
+    23,
+    19
+   ],
+   "lae": [
+    75,
+    17,
+    8
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 8,
+    "pj": 18,
+    "pts": 25,
+    "forma": "PPPGP"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 14,
+    "pj": 17,
+    "pts": 19,
+    "forma": "GEGPP"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Villarreal",
+   "visitante": "Sevilla",
+   "fecha": "dom 3 · 14:00",
+   "fechaISO": "2027-01-03T14:00:00+01:00",
+   "prob": [
+    49,
+    25,
+    26
+   ],
+   "lae": [
+    57,
+    25,
+    18
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 7,
+    "pj": 17,
+    "pts": 27,
+    "forma": "PGGGG"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 5,
+    "pj": 17,
+    "pts": 29,
+    "forma": "EGGEG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Real Madrid",
+   "visitante": "Getafe",
+   "fecha": "dom 3 · 16:15",
+   "fechaISO": "2027-01-03T16:15:00+01:00",
+   "prob": [
+    87,
+    9,
+    4
+   ],
+   "lae": [
+    91,
+    5,
+    4
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 2,
+    "pj": 18,
+    "pts": 43,
+    "forma": "PGEGG"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 16,
+    "pj": 17,
+    "pts": 16,
+    "forma": "PEPPG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Málaga",
+   "visitante": "Elche",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    38,
+    27,
+    35
+   ],
+   "lae": [
+    37,
+    33,
+    30
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 20,
+    "pj": 17,
+    "pts": 5,
+    "forma": "PPPPP"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 19,
+    "pj": 17,
+    "pts": 12,
+    "forma": "EPPEP"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Racing de Santander",
+   "visitante": "Athletic Club",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    22,
+    23,
+    55
+   ],
+   "lae": [
+    20,
+    27,
+    53
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 12,
+    "pj": 17,
+    "pts": 21,
+    "forma": "GGPEP"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 6,
+    "pj": 17,
+    "pts": 27,
+    "forma": "GEGEG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Celta",
+   "visitante": "Deportivo",
+   "fecha": "dom 3 · 21:00",
+   "fechaISO": "2027-01-03T21:00:00+01:00",
+   "prob": [
+    50,
+    27,
+    23
+   ],
+   "lae": [
+    44,
+    34,
+    22
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 17,
+    "pj": 17,
+    "pts": 14,
+    "forma": "PPPEP"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 13,
+    "pj": 17,
+    "pts": 19,
+    "forma": "PPGEP"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Real Betis",
+   "visitante": "Alavés",
+   "fecha": "lun 4 · 21:00",
+   "fechaISO": "2027-01-04T21:00:00+01:00",
+   "prob": [
+    57,
+    23,
+    20
+   ],
+   "lae": [
+    81,
+    12,
+    7
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 4,
+    "pj": 17,
+    "pts": 31,
+    "forma": "EPGEP"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 9,
+    "pj": 17,
+    "pts": 24,
+    "forma": "GGEEG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Girona",
+   "visitante": "Sabadell",
+   "fecha": "sáb 2 · 16:15",
+   "fechaISO": "2027-01-02T16:15:00+01:00",
+   "prob": [
+    51,
+    27,
+    22
+   ],
+   "lae": [
+    73,
+    19,
+    8
+   ],
+   "infoLocal": {
+    "division": "Segunda",
+    "pos": 7,
+    "pj": 19,
+    "pts": 31,
+    "forma": "GPGEP"
+   },
+   "infoVisitante": {
+    "division": "Segunda",
+    "pos": 13,
+    "pj": 19,
+    "pts": 25,
+    "forma": "EEEEG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Real Valladolid",
+   "visitante": "Burgos",
+   "fecha": "sáb 2 · 18:30",
+   "fechaISO": "2027-01-02T18:30:00+01:00",
+   "prob": [
+    49,
+    27,
+    24
+   ],
+   "lae": [
+    45,
+    31,
+    24
+   ],
+   "infoLocal": {
+    "division": "Segunda",
+    "pos": 9,
+    "pj": 19,
+    "pts": 28,
+    "forma": "EGPGG"
+   },
+   "infoVisitante": {
+    "division": "Segunda",
+    "pos": 3,
+    "pj": 19,
+    "pts": 33,
+    "forma": "GPGPG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Granada",
+   "visitante": "Almería",
+   "fecha": "sáb 2 · 21:00",
+   "fechaISO": "2027-01-02T21:00:00+01:00",
+   "prob": [
+    37,
+    28,
+    35
+   ],
+   "lae": [
+    29,
+    34,
+    37
+   ],
+   "infoLocal": {
+    "division": "Segunda",
+    "pos": 6,
+    "pj": 19,
+    "pts": 32,
+    "forma": "GEPEP"
+   },
+   "infoVisitante": {
+    "division": "Segunda",
+    "pos": 2,
+    "pj": 19,
+    "pts": 39,
+    "forma": "GGPEP"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Las Palmas",
+   "visitante": "Tenerife",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    44,
+    29,
+    27
+   ],
+   "lae": [
+    58,
+    30,
+    12
+   ],
+   "infoLocal": {
+    "division": "Segunda",
+    "pos": 11,
+    "pj": 19,
+    "pts": 27,
+    "forma": "GGPEP"
+   },
+   "infoVisitante": {
+    "division": "Segunda",
+    "pos": 14,
+    "pj": 19,
+    "pts": 24,
+    "forma": "PEGPE"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Real Oviedo",
+   "visitante": "Castellón",
+   "fecha": "dom 3 · 18:30",
+   "fechaISO": "2027-01-03T18:30:00+01:00",
+   "prob": [
+    25,
+    27,
+    48
+   ],
+   "lae": [
+    19,
+    21,
+    60
+   ],
+   "infoLocal": {
+    "division": "Segunda",
+    "pos": 12,
+    "pj": 19,
+    "pts": 26,
+    "forma": "PEPGE"
+   },
+   "infoVisitante": {
+    "division": "Segunda",
+    "pos": 1,
+    "pj": 19,
+    "pts": 46,
+    "forma": "EGGGG"
+   },
+   "pleno": false
+  },
+  {
+   "local": "Espanyol",
+   "visitante": "Barcelona",
+   "fecha": "sáb 2 · 21:00",
+   "fechaISO": "2027-01-02T21:00:00+01:00",
+   "pleno": true,
+   "golesLocal": [
+    51,
+    34,
+    12,
+    3
+   ],
+   "golesVisitante": [
+    8,
+    20,
+    25,
+    47
+   ],
+   "golesLaeLocal": [
+    26,
+    56,
+    15,
+    3
+   ],
+   "golesLaeVisitante": [
+    4,
+    11,
+    21,
+    64
+   ],
+   "infoLocal": {
+    "division": "Primera",
+    "pos": 10,
+    "pj": 17,
+    "pts": 21,
+    "forma": "GEEEG"
+   },
+   "infoVisitante": {
+    "division": "Primera",
+    "pos": 1,
+    "pj": 18,
+    "pts": 51,
+    "forma": "GGGGG"
+   }
+  }
+ ]
 }
