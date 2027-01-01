@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#111318">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="app.css?v=18">
 </head>
 <body>
 <header>
   <div class="cab">
     <h1>⚽ 1 X 2</h1>
-    <button id="update-btn" class="update ok">🔄 Actualizar · v17</button>
+    <button id="update-btn" class="update ok">🔄 Actualizar · v18</button>
   </div>
   <p class="sub" id="sub-presupuesto">Boleto semanal con probabilidades. Presupuesto: 6 € · 8 columnas.</p>
   <nav class="tabs">
@@ -74,7 +74,10 @@
     <div id="gemini-salida" class="salida"></div>
   </div>
 </section>
+<div class="card" id="sync-box"></div>
 </main>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
+<script>window.SYNC_CFG={prefix:'quiniela-',file:'quiniela.json',app:'1 X 2',keys:['datos','presupuesto'],syncedLabel:'tu presupuesto y los datos de la jornada que hayas tocado',secretLabel:'la clave de Gemini',onApplied:function(){location.reload()}};</script>
+<script src="sync.js?v=18"></script>
 </body>
 </html>

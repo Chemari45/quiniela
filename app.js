@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='v17';
+const VERSION='v18';
 const IMPORTES_VALIDOS=[1.5,3,6,12,24,48];
 function fmtEuro(x){return x.toFixed(2).replace('.',',').replace(/,00$/,'')+' €';}
 function datosImporte(elegido,pedido){
@@ -141,7 +141,7 @@ function textoBoleto(){
 }
 function pct(x){return (x*100).toFixed(x<0.01?2:1).replace('.',',')+' %';}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function guardar(){localStorage.setItem('quiniela-datos',JSON.stringify(datos));}
+function guardar(){localStorage.setItem('quiniela-datos',JSON.stringify(datos));if(window.SyncApp)SyncApp.changed();}
 function renderCierre(){
   const el=document.getElementById('cierre-aviso');
   if(!el)return;
@@ -226,7 +226,7 @@ function aplicarPresupuesto(importe,libre){
   }
   eleccionPendiente=null;
   presupuestoActual=ajuste;
-  localStorage.setItem('quiniela-presupuesto',String(ajuste.presupuesto));
+  localStorage.setItem('quiniela-presupuesto',String(ajuste.presupuesto));if(window.SyncApp)SyncApp.changed();
   avisoPresupuesto=`Has elegido ${fmtEuro(ajuste.presupuesto)}: ${ajuste.columnas} columnas y ${ajuste.dobles} ${ajuste.dobles===1?'doble':'dobles'} en los partidos más dudosos. El boleto de abajo ya es de ese importe.`;
   if(datos)render();else renderPresupuesto();
 }
@@ -304,7 +304,7 @@ document.getElementById('presupuesto-alto').addEventListener('click',()=>{
   if(eleccionPendiente&&eleccionPendiente.alto)aplicarPresupuesto(eleccionPendiente.alto,false);
 });
 document.getElementById('restablecer').addEventListener('click',async()=>{
-  localStorage.removeItem('quiniela-datos');datos=null;await cargar();
+  localStorage.removeItem('quiniela-datos');if(window.SyncApp)SyncApp.changed();datos=null;await cargar();
 });
 document.getElementById('copiar').addEventListener('click',async ev=>{
   const btn=ev.currentTarget;
